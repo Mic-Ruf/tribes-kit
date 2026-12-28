@@ -112,6 +112,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - **Grab** a berry from somebody next to you. The chance is your strength divided by the strength of both together. It always works on sleepers.
 - **Attack** somebody next to you. The damage grows with strength. About 8 hits kill a healthy creature.
 - **Say** a word of 1 to 4 sounds. There are 16 sounds, the same for everyone and without any built-in meaning. Everyone in hearing range hears it, strangers included.
+- **Point** at somebody in sight, or at yourself, while saying a word. Those who see both of you know whom the word is about. So creatures can give each other names, introduce themselves or talk about somebody. What a word means is up to those who use it.
 - **Emote**: up to 4 poses in a row, also without built-in meaning.
 - The dead drop what they carried.
 - There are no laws, no money and no teams. The engine does not reward peace or war.

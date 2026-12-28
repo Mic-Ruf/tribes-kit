@@ -92,7 +92,7 @@ All fields are optional.
 | `"give"` | `id`, optional `item` | 5 | One berry, or the item, to a creature next to you |
 | `"grab"` | `id` | 8 | Tries to take one berry from a creature next to you |
 | `"attack"` | `id`, optional `item` | 8 | Hits a creature or animal next to you, or two cells away if the item has reach 2. Costs some energy |
-| `"say"` | `word` | 5 | 1 to 4 sounds written together, for example `"kamu"` |
+| `"say"` | `word`, optional `id` | 5 | 1 to 4 sounds written together, for example `"kamu"`. With `id` you point at a creature in sight while you speak, or at yourself. `nothing_there` if you do not see it, then nothing is said |
 | `"emote"` | `poses` | 12 | List of 1 to 4 poses |
 | `"run"` | `x`, `y` | 2 | Like walk, but fast and tiring |
 | `"climb"` | `x`, `y` | 12 | To a neighbouring cell up to two levels higher or lower. Tiring |
@@ -206,7 +206,7 @@ end
 |---|---|
 | `"give"`, `"attack"`, `"court"`, `"mate"` | `whom`. In an attack `who` can be an animal, and `whom` too if it is tame |
 | `"grab"` | `whom`, `success`. Also when somebody takes milk, wool or load from an animal of `whom` |
-| `"say"` | `word` |
+| `"say"` | `word`, and `whom` if the speaker pointed at somebody and you see both of them |
 | `"emote"` | `poses` |
 | `"birth"` | `child`: ID of the newborn. A mother also notices her own |
 | `"die"` | |
@@ -257,6 +257,8 @@ return M
 ```
 
 Other modules: `return { action = "say", word = encode("water"), priority = 0.5 }`
+
+A word can also be a name. Say it and point at somebody: `{ action = "say", word = "kamu", id = 1234, priority = 0.5 }`. Whoever sees you both notices `word` and `whom` and can remember them, for example with `memory.kamu = 1234`. The engine neither checks nor keeps names: somebody can have several, two can have the same, and names can be forgotten or wrong.
 
 `encode` and `decode` return `nil` for unknown words, and always if there is no language module. A child may have learned your social module but a stranger's language, so check for `nil`.
 
