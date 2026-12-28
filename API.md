@@ -70,16 +70,16 @@ All fields are optional.
 | `action` | Extra fields | Ticks | Effect |
 |---|---|---|---|
 | `"walk"` | `x`, `y` | 4 | One step to the free neighbouring cell closest to the target. No path finding: if no cell brings you closer, you are `blocked` |
-| `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Hunger -0.12 |
-| `"drink"` | | 10 | Needs water next to you. Thirst -0.25 |
+| `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Among carried food it takes what spoils next, spoiled food last. A berry takes away 0.12 hunger, meat 0.28, cooked food 1.4 times as much |
+| `"drink"` | | 10 | Needs water next to you, takes the cleanest. Thirst -0.25 |
 | `"rest"` | | 20 | Recovers energy slowly |
 | `"sleep"` | | 100 | Recovers energy five times faster than rest. You notice nothing |
 | `"idle"` | | 5 | Nothing |
-| `"pick_up"` | | 5 | One berry from the ground on or next to your cell, otherwise from a bush next to you |
-| `"drop"` | | 3 | Puts one berry on the ground |
+| `"pick_up"` | | 5 | One piece of food from the ground on or next to your cell, the freshest first, otherwise a berry from a bush next to you |
+| `"drop"` | | 3 | Puts one piece of food on the ground, the oldest first |
 | `"give"` | `id`, optional `item` | 5 | One berry, or the item, to a creature next to you |
 | `"grab"` | `id` | 8 | Tries to take one berry from a creature next to you |
-| `"attack"` | `id`, optional `item` | 8 | Hits a creature next to you, or two cells away if the item has reach 2. Costs some energy |
+| `"attack"` | `id`, optional `item` | 8 | Hits a creature or animal next to you, or two cells away if the item has reach 2. Costs some energy |
 | `"say"` | `word` | 5 | 1 to 4 sounds written together, for example `"kamu"` |
 | `"emote"` | `poses` | 12 | List of 1 to 4 poses |
 | `"run"` | `x`, `y` | 2 | Like walk, but fast and tiring |
@@ -94,6 +94,10 @@ All fields are optional.
 | `"place"` | `x`, `y`, `item`, `layer` | 10 | Uses up a raw piece. `"wall"` on a free neighbouring cell, `"roof"` over a neighbouring cell or your own, `"ground"` to raise a neighbouring cell or fill water |
 | `"write"` | `text`, and `item` or `x`, `y` | 30 | Carves 1 to 8 sounds. You need another item with a point or an edge at least as hard |
 | `"read"` | `item` or `x`, `y` | 5 | Up to two cells away. The text arrives in `ctx.noticed` before your next decision |
+| `"fire"` | `x`, `y`, `item` | 15 | Lights a fire on a free neighbouring cell with a raw piece of wood, or feeds one. Lighting needs an item with stone in it |
+| `"cook"` | | 20 | One piece of raw food, meat first. Needs a fire next to you |
+| `"dry"` | | 60 | The same in daylight without rain, no fire needed |
+| `"urinate"` | | 10 | Empties the bladder onto your cell |
 | `"mate"` | `id` | 20 | Courts a creature next to you. Succeeds if it chooses `mate` with you while you wait |
 
 `item` and `with` are positions in `ctx.me.items`, counted from 1. When an item leaves the list, the ones behind it move up.
@@ -113,7 +117,12 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `id`, `sex` | Your ID, `"female"` or `"male"` |
 | `x`, `y` | Position. Whole numbers, y grows downwards |
 | `health`, `hunger`, `thirst`, `energy` | 0 to 1. High hunger and thirst are bad |
-| `carries` | Berries in your hands |
+| `carries` | Pieces of food in your hands, at most 5 |
+| `food` | List of them: `{kind = "berry" or "meat", state = "raw", "cooked" or "dried", good_for}`. `good_for` is the number of ticks until it spoils, 0 if it has |
+| `cold`, `heat` | 0 to 1. At 1 it costs health |
+| `temperature` | Degrees it feels like where you are |
+| `sick`, `bladder` | `bladder` from 0 to 1 |
+| `age` | 1 is a normal life span on this planet |
 | `items` | List of the items you carry, see below |
 | `covered` | Whether there is a roof over you |
 | `strength`, `sleep_need` | 1 is average |
@@ -123,11 +132,13 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
 
 **`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
 
 **`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof}`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
+
+**`ctx.sky`**: `{light, rain, temperature}`. `light` runs from 0 at night to 1. `temperature` is that of the open air.
 
 **An item** has:
 
@@ -139,24 +150,26 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `weight`, `uses_left` | |
 | `block` | Whether it is a single raw piece that can be placed |
 | `written` | Whether there is text on it |
-| `made_of`, `material`, `hardness`, `sharpness`, `toughness` | Only for single pieces. `made_of` is `"wood"`, `"stone"` or `"earth"` |
+| `made_of`, `material`, `hardness`, `sharpness`, `toughness`, `flammability` | Only for single pieces. `made_of` is `"wood"`, `"stone"` or `"earth"` |
 
 **`ctx.seen`**: list of what is in sight, nearest first, at most 12 of each kind. Each has `kind`, `x`, `y` and:
 
 | `kind` | More fields |
 |---|---|
-| `"water"` | Only cells you can drink from |
+| `"water"` | Only cells you can drink from. `dirt`: 0 to 1, about the chance to fall ill |
+| `"fire"` | |
+| `"animal"` | `id`, `species`: `"grazer"` or `"hunter"` |
 | `"bush"` | `food`: berries on it, may be 0 |
-| `"pile"` | `food`: berries on the ground |
+| `"pile"` | `food`: pieces on the ground, of which `meat` and `spoiled` |
 | `"item"` | Everything an item has, plus `count`: number of items lying there. You see the top one |
-| `"tree"`, `"rock"`, `"wall"`, `"roof"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `written` |
-| `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep` |
+| `"tree"`, `"rock"`, `"wall"`, `"roof"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `flammability`, `written` |
+| `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep`, `starved`: looks very hungry, `family`: `"mother"`, `"father"` or `"child"` if it is yours |
 
 **`ctx.noticed`**: list of what others did since your last decision, oldest first, the newest 20. Each has `kind`, `who` (an ID), `x`, `y` and:
 
 | `kind` | More fields |
 |---|---|
-| `"give"`, `"attack"`, `"court"`, `"mate"` | `whom` |
+| `"give"`, `"attack"`, `"court"`, `"mate"` | `whom`. In an attack `who` can be an animal |
 | `"grab"` | `whom`, `success` |
 | `"say"` | `word` |
 | `"emote"` | `poses` |
@@ -230,7 +243,7 @@ end
 return M
 ```
 
-`ctx.summary` has the numbers `run`, `runs`, `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `made`, `built`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
+`ctx.summary` has the numbers `run`, `runs`, `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `hunted`, `made`, `built`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
 
 ## Available functions
 

@@ -7,17 +7,18 @@
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
-Size and shape of the land, number and position of ponds, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
+Size and shape of the land, number and position of ponds, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and weather, the length of day and night, how fast food spoils, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
 
 ## Creatures
 - Each tribe starts with 6 unrelated adults: 3 women and 3 men. They differ in strength, memory slots and sleep need, but every tribe gets exactly the same 6 profiles.
 - Needs: hunger, thirst and energy. Health drops while hunger or thirst is at its maximum and recovers while both are below half.
 - At zero energy a creature falls asleep on the spot.
-- Causes of death: starvation, thirst, injury, old age.
+- Causes of death: starvation, thirst, cold, heat, illness, injury, animals, old age.
+- A creature knows its own age, can see whether somebody looks starved, and recognises its own parents and children on sight.
 - Every creature has a permanent ID that everyone who sees it can recognise. It is a random number and says nothing about tribe, age or family. IDs and tribe colours are different in every run.
 
 ## Perception
-- A creature knows only what it sees, hears or remembers. It sees 8 cells far and hears 12 cells far.
+- A creature knows only what it sees, hears or remembers. By day it sees 8 cells far, in complete darkness only 3, except near a fire. It always hears 12 cells far. Fires can be seen from 8 cells away even at night.
 - Between two decisions it notices what others do: gifts, grabs, attacks, words, poses, courtship, births, deaths.
 - Sleepers notice nothing. A theft from a sleeper stays unknown to it. An attack wakes it up.
 
@@ -26,6 +27,31 @@ Size and shape of the land, number and position of ponds, berry bushes, forests 
 - Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
+
+## Weather and warmth
+- Every run starts in the morning. Nights are dark and colder. Rain comes and goes.
+- A body cools down or overheats when it feels colder or warmer than is comfortable for a while. If that goes on, it takes damage. Otherwise it recovers.
+- A roof keeps rain off and holds warmth. Each solid thing or high step in the eight cells around makes it hold better, against cold and heat alike. Walls without a roof help only a little.
+- A fire warms everything within 2 cells.
+
+## Fire
+- To light a fire you need a raw piece of wood, which it uses up, and something made of stone to strike sparks. It burns on a free cell next to you. More wood keeps it going. Harder wood burns longer.
+- In the rain a fire can only be lit under a roof, and rain soon puts out fires in the open.
+- Fire can jump to trees and wooden walls and roofs next to it. How easily depends on the wood. Stone does not burn. Earth placed on a fire puts it out.
+
+## Food
+- Berries and meat spoil once they are picked or lie around. Berries on the bush stay fresh.
+- Cooking next to a fire makes food more filling, keeps it fresh longer, and makes meat safe. Drying needs daylight without rain, and keeps food fresh longest.
+- Raw meat makes ill sometimes, spoiled food often. Illness costs health for a while and passes.
+
+## Clean water
+- Bladders fill up. Creatures should relieve themselves in time, otherwise it happens wherever they are.
+- This soils the ground, and next to water mostly the water. Dirt spreads through connected water, rain washes it in from the banks, and it fades with time. Drinking dirty water can make ill. You can see how dirty water is.
+
+## Animals
+- **Grazers** are harmless and run away from anybody awake who comes close. Killed, they leave meat.
+- **Hunters** attack creatures, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt. They leave meat, too.
+- New animals appear out of sight as long as the land can feed them.
 
 ## Material, tools and building
 - Trees and rocks can be broken down into pieces of wood and stone. Some pieces lie around from the start. Digging lowers the ground by one level and yields earth.
