@@ -7,7 +7,7 @@
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
-Size and shape of the land, number and position of ponds and berry bushes, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
+Size and shape of the land, number and position of ponds, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
 
 ## Creatures
 - Each tribe starts with 6 unrelated adults: 3 women and 3 men. They differ in strength, memory slots and sleep need, but every tribe gets exactly the same 6 profiles.
@@ -22,9 +22,31 @@ Size and shape of the land, number and position of ponds and berry bushes, and h
 - Sleepers notice nothing. A theft from a sleeper stays unknown to it. An attack wakes it up.
 
 ## The world
-- The map is a grid. One creature per cell. Water, bushes, other creatures and height steps of more than 1 block the way.
+- The map is a grid of cells with whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
+- Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
+
+## Material, tools and building
+- Trees and rocks can be broken down into pieces of wood and stone. Some pieces lie around from the start. Digging lowers the ground by one level and yields earth.
+- A creature can carry up to 3 items besides berries.
+- Every material has a hardness, weight, sharpness and toughness. **They are different on every planet, and so are the names.** `stone1` on one planet has nothing to do with `stone1` on another. Creatures see the properties of every piece in sight.
+- **There are no recipes.** Up to 4 pieces can be combined in any arrangement. Each piece can stay raw or be worked into a point or an edge, for which you need another item at least as hard. Each further piece continues the item (`along`), sits across its end (`across`), or lies beside the last piece (`beside`).
+- What an item can do follows only from the materials, forms and positions of its pieces:
+  - Hard and sharp material makes good points and edges. Dull material cannot be worked at all.
+  - Weight helps where something is meant to smash. Hard, heavy points and blocks work on stone, edges on wood.
+  - Across the end, an edge or point strikes with a swing. Along the item, a point stabs, but only at the very end.
+  - The further a piece is from the hand, the harder it hits. Wood pieces are longer than stone pieces. Long items reach creatures two cells away.
+  - Tough material lasts longer. Heads across the end wear out faster, a piece beside them supports them.
+  - Tools wear out: the last piece comes off.
+- You can read off what a finished item can do.
+- Every blow loses some of its power to the hardness of the material. Against something too hard, a weak tool or bare hands do nothing at all.
+- A raw piece can be placed as a wall, as a roof, or as ground one level higher. Placed in water it makes land.
+- A roof needs a wall, tree or rock nearby to hold it, directly or through one other roof. If the support goes, the roof falls down.
+- Walls keep creatures out, or in. They can be torn down like trees.
+
+## Writing
+- With a point or an edge that is hard enough you can carve 1 to 8 sounds into items, trees, rocks, walls and roofs. The text stays. Everyone can see that something is written there, and read it from close by. What it means is up to the reader.
 
 ## Living together
 - **Give** a berry to somebody next to you.

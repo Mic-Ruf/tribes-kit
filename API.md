@@ -13,6 +13,7 @@ my-pack/
   combat.luau
   mate.luau
   care.luau
+  build.luau
   language.luau   words, see below
   learn.luau      changes tunables between the runs of a series, see below
 ```
@@ -76,12 +77,26 @@ All fields are optional.
 | `"idle"` | | 5 | Nothing |
 | `"pick_up"` | | 5 | One berry from the ground on or next to your cell, otherwise from a bush next to you |
 | `"drop"` | | 3 | Puts one berry on the ground |
-| `"give"` | `id` | 5 | One berry to a creature next to you |
+| `"give"` | `id`, optional `item` | 5 | One berry, or the item, to a creature next to you |
 | `"grab"` | `id` | 8 | Tries to take one berry from a creature next to you |
-| `"attack"` | `id` | 8 | Hits a creature next to you. Costs some energy |
+| `"attack"` | `id`, optional `item` | 8 | Hits a creature next to you, or two cells away if the item has reach 2. Costs some energy |
 | `"say"` | `word` | 5 | 1 to 4 sounds written together, for example `"kamu"` |
 | `"emote"` | `poses` | 12 | List of 1 to 4 poses |
+| `"run"` | `x`, `y` | 2 | Like walk, but fast and tiring |
+| `"climb"` | `x`, `y` | 12 | To a neighbouring cell up to two levels higher or lower. Tiring |
+| `"jump"` | `x`, `y` | 6 | Exactly two cells far in a straight or diagonal line. The cell between must not be higher than you and must hold nothing solid. Tiring |
+| `"take_item"` | | 5 | The top item on or next to your cell |
+| `"drop_item"` | `item` | 3 | |
+| `"shape"` | `item`, `form` | 30 | Works a raw piece into a `"point"` or an `"edge"`. You need another item at least as hard |
+| `"combine"` | `item`, `with`, `joint` | 30 | Attaches item `with` to the end of `item`: `"along"`, `"across"` or `"beside"`. At most 4 pieces |
+| `"break"` | `x`, `y`, optional `item` | 10 | One blow against a tree, rock, wall or roof next to you. Takes several |
+| `"dig"` | `x`, `y`, optional `item` | 10 | Lowers a free neighbouring cell by one level. Not below level 0 |
+| `"place"` | `x`, `y`, `item`, `layer` | 10 | Uses up a raw piece. `"wall"` on a free neighbouring cell, `"roof"` over a neighbouring cell or your own, `"ground"` to raise a neighbouring cell or fill water |
+| `"write"` | `text`, and `item` or `x`, `y` | 30 | Carves 1 to 8 sounds. You need another item with a point or an edge at least as hard |
+| `"read"` | `item` or `x`, `y` | 5 | Up to two cells away. The text arrives in `ctx.noticed` before your next decision |
 | `"mate"` | `id` | 20 | Courts a creature next to you. Succeeds if it chooses `mate` with you while you wait |
+
+`item` and `with` are positions in `ctx.me.items`, counted from 1. When an item leaves the list, the ones behind it move up.
 
 Sounds: `ba da ga ka la ma na pa ra sa ta wa be do ki mu`
 
@@ -89,7 +104,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 ### `ctx`
 
-`ctx.me`, `ctx.ways`, `ctx.seen` and `ctx.noticed` are read-only.
+`ctx.me`, `ctx.ways`, `ctx.around`, `ctx.seen` and `ctx.noticed` are read-only.
 
 **`ctx.me`**
 
@@ -99,6 +114,8 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `x`, `y` | Position. Whole numbers, y grows downwards |
 | `health`, `hunger`, `thirst`, `energy` | 0 to 1. High hunger and thirst are bad |
 | `carries` | Berries in your hands |
+| `items` | List of the items you carry, see below |
+| `covered` | Whether there is a roof over you |
 | `strength`, `sleep_need` | 1 is average |
 | `memory_slots` | How many slots all modules together may use |
 | `colors` | Colour -> number of body parts, for example `{teal = 4, pink = 2}` |
@@ -106,17 +123,33 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work), `unsuitable` (no possible partner), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
 
-**`ctx.ways`**: list of `{x, y}`, the neighbouring cells you could step on right now.
+**`ctx.ways`**: list of `{x, y}`, the neighbouring cells you could walk to right now.
 
-**`ctx.seen`**: list of what is in sight, nearest first, at most 40 entries. Each has `kind`, `x`, `y` and:
+**`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof}`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
+
+**An item** has:
+
+| Field | Meaning |
+|---|---|
+| `pieces` | List of `{material, form, joint}`. The first one is in your hand |
+| `chop`, `pick`, `hurt` | How good it is against wood, against stone and earth, and against creatures. 0 is useless, around 1 is very good |
+| `reach` | 1 or 2 cells |
+| `weight`, `uses_left` | |
+| `block` | Whether it is a single raw piece that can be placed |
+| `written` | Whether there is text on it |
+| `made_of`, `material`, `hardness`, `sharpness`, `toughness` | Only for single pieces. `made_of` is `"wood"`, `"stone"` or `"earth"` |
+
+**`ctx.seen`**: list of what is in sight, nearest first, at most 12 of each kind. Each has `kind`, `x`, `y` and:
 
 | `kind` | More fields |
 |---|---|
 | `"water"` | Only cells you can drink from |
 | `"bush"` | `food`: berries on it, may be 0 |
 | `"pile"` | `food`: berries on the ground |
+| `"item"` | Everything an item has, plus `count`: number of items lying there. You see the top one |
+| `"tree"`, `"rock"`, `"wall"`, `"roof"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `written` |
 | `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep` |
 
 **`ctx.noticed`**: list of what others did since your last decision, oldest first, the newest 20. Each has `kind`, `who` (an ID), `x`, `y` and:
@@ -129,6 +162,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `"emote"` | `poses` |
 | `"birth"` | `child`: ID of the newborn. A mother also notices her own |
 | `"die"` | |
+| `"read"` | `text`: what you have just read yourself |
 
 **`ctx.memory`**: this module's memory, see below.
 
@@ -196,7 +230,7 @@ end
 return M
 ```
 
-`ctx.summary` has the numbers `run`, `runs`, `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
+`ctx.summary` has the numbers `run`, `runs`, `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `made`, `built`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
 
 ## Available functions
 
