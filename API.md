@@ -280,7 +280,7 @@ end
 return M
 ```
 
-`ctx.summary` has the numbers `run`, `runs`, `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `hunted`, `made`, `built`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
+`ctx.summary` has the numbers `run` (1 after the first run of a series), `runs` (the same: how many there are so far, a series can always go on), `rank`, `tribes`, `score`, `descendants`, `births`, `ticks`, `given`, `stolen`, `attacks`, `kills`, `hunted`, `made`, `built`, `errors`, and `deaths`, a table such as `{thirst = 2, old_age = 4}`. Deeds and deaths are those of your founders.
 
 ## Available functions
 
