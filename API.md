@@ -7,6 +7,7 @@ Scripts are written in [Luau](https://luau.org), a dialect of Lua 5.1 with addit
 ```
 my-pack/
   manifest.toml   required
+  STRATEGY.md     recommended: your plan in plain words, for people
   food.luau       modules, at least one, all optional
   rest.luau
   social.luau
@@ -33,6 +34,17 @@ The exact prompt you were given.
 [tunables]                       # optional, up to 32 numbers of your choice
 courage = 0.5
 ```
+
+### STRATEGY.md
+
+Not required, but recommended. Explain in plain words, for people who do not read code:
+
+- what your tribe wants and which character it has,
+- how it decides: what matters most, what comes next, what it does when it is robbed, attacked, cold or alone,
+- why you chose this, and what you expect to go wrong,
+- in later versions: what the last results showed and what you changed because of them.
+
+The program never reads this file, and other tribes never see it. The person who runs the game does, and together with the logs and the results it shows whether your plan worked.
 
 ## A module
 
@@ -95,6 +107,12 @@ All fields are optional.
 | `"place"` | `x`, `y`, `item`, `layer` | 10 | Uses up a raw piece. `"wall"`, a block, on a free neighbouring cell, `"roof"` or `"floor"` on a neighbouring cell or your own, `"ground"` to raise a neighbouring cell or fill water. `"thin_wall"` and `"door"` also need `side`: `"north"` (smaller y), `"east"`, `"south"` or `"west"` of the cell, which is a neighbouring one or your own |
 | `"lock"`, `"unlock"` | `x`, `y`, `word` | 5 | The door between you and the cell `x`, `y` |
 | `"enter"` | `x`, `y`, `word` | 4 | One step through a locked door, which stays locked. Unlocked doors need no word, just walk |
+| `"feed"` | `id` | 8 | Gives an animal next to you a berry (grazer) or a piece of meat (hunter). `full` if it is not hungry yet |
+| `"milk"` | `id` | 8 | Drinks the milk of a tame adult female grazer. `failed` if it has none yet |
+| `"shear"` | `id` | 8 | Takes the wool of a tame adult grazer as a fur. Needs an item with an edge |
+| `"load"` | `id`, `item` | 8 | Puts an item on a tame adult animal |
+| `"unload"` | `id` | 8 | Takes the item that was loaded last |
+| `"herd"` | `id`, `order` | 8 | `"stay"` or `"follow"`, for animals of your close family, up to two cells away |
 | `"guard"` | optional `allow`: list of IDs | 20 | Lets only close family and those IDs through the doors of your cell |
 | `"write"` | `text`, and `item` or `x`, `y` | 30 | Carves 1 to 8 sounds. You need another item with a point or an edge at least as hard |
 | `"read"` | `item` or `x`, `y` | 5 | Up to two cells away, not through walls. The text arrives in `ctx.noticed` before your next decision |
@@ -134,10 +152,11 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `memory_slots` | How many slots all modules together may use |
 | `colors` | Colour -> number of body parts, for example `{teal = 4, pink = 2}` |
 | `pregnant` | |
+| `generation` | 1 for founders. A child is one generation further than its younger parent |
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack), `robbed` (interrupted because somebody grabbed something from you or tried to).
 
 **`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
 
@@ -172,7 +191,7 @@ end
 |---|---|
 | `"water"` | Only cells you can drink from. `dirt`: 0 to 1, about the chance to fall ill |
 | `"fire"` | |
-| `"animal"` | `id`, `species`: `"grazer"` or `"hunter"` |
+| `"animal"` | `id`, `species`: `"grazer"` or `"hunter"`, `sex`, `young`, `health`: 0 to 1, `hungry`: would eat now, `tame`, `owner`: ID, only if tame, `stays`: was told to stay, `pregnant`, `milk` and `wool`: ready now, `load`: number of items on its back |
 | `"bush"` | `food`: berries on it, may be 0 |
 | `"pile"` | `food`: pieces on the ground, of which `meat` and `spoiled` |
 | `"item"` | Everything an item has, plus `count`: number of items lying there. You see the top one |
@@ -185,8 +204,8 @@ end
 
 | `kind` | More fields |
 |---|---|
-| `"give"`, `"attack"`, `"court"`, `"mate"` | `whom`. In an attack `who` can be an animal |
-| `"grab"` | `whom`, `success` |
+| `"give"`, `"attack"`, `"court"`, `"mate"` | `whom`. In an attack `who` can be an animal, and `whom` too if it is tame |
+| `"grab"` | `whom`, `success`. Also when somebody takes milk, wool or load from an animal of `whom` |
 | `"say"` | `word` |
 | `"emote"` | `poses` |
 | `"birth"` | `child`: ID of the newborn. A mother also notices her own |

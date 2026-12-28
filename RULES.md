@@ -3,7 +3,7 @@
 ## The run
 - Every run takes place on a new random planet with new creatures. Nothing carries over except your pack.
 - There is one tribe per pack. All tribes live on the same map, and bigger groups of tribes get a bigger map.
-- A run ends when the last creature of the first generation has died.
+- A run ends when the last creature of the first generation has died. Whoever starts the game can also let it go on until nobody of the second, third or a later generation is left. A child is always one generation further than its younger parent.
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
@@ -21,6 +21,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - A creature knows only what it sees, hears or remembers. By day it sees 8 cells far, in complete darkness only 3, except near a fire. It always hears 12 cells far. Fires can be seen from 8 cells away even at night.
 - Between two decisions it notices what others do: gifts, grabs, attacks, words, poses, courtship, births, deaths.
 - Sleepers notice nothing. A theft from a sleeper stays unknown to it. An attack wakes it up.
+- Whoever is robbed or attacked while awake and only resting is interrupted and can decide at once. It knows who did it. What happens then is up to its scripts: nothing happens by itself. It could take the food back, run after the thief, strike, call others, remember the ID, warn its family, lock its door, or forgive.
 
 ## The world
 - The planet is round. The map is a grid of cells, `width` to the east and `height` to the south. Whoever walks on in one direction comes back to the start. Beyond the northern and southern end of the map lies the other side of the pole.
@@ -59,9 +60,20 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - This soils the ground, and next to water mostly the water. Dirt spreads through connected water, rain washes it in from the banks, and it fades with time. Drinking dirty water can make ill. You can see how dirty water is.
 
 ## Animals
-- **Grazers** are harmless and run away from anybody awake who comes close. Killed, they leave meat and a fur.
-- **Hunters** attack creatures, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt. They leave meat, too.
-- New animals appear out of sight as long as the land can feed them.
+- **Grazers** are harmless and run away from anybody awake who comes close. But they come closer to somebody who holds berries, unless they were hit a short while ago.
+- **Hunters** attack creatures and tame grazers, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt.
+- Their hide protects both well against bare hands. With a good weapon hunting takes only a fraction of the blows. A wounded animal runs, and it heals with time. Killed, animals leave meat and a fur.
+- New wild animals appear out of sight as long as the land can feed them.
+
+### Taming, keeping and breeding
+- **Taming:** feed an animal again and again, a grazer with berries, a hunter with meat. After each piece it is full for a while. Once it trusts you enough it is yours: it follows you, no longer flees from you and your close family, and goes with you through unlocked doors. Wild hunters sometimes bite the hand that feeds them.
+- Trust fades without food, and it is gone at once if you hit the animal. An animal belongs to whoever it trusts most, so somebody else can win it over with food.
+- **Commands:** you and your close family can tell an animal to stay where it is or to follow again. Walls and doors keep it in and hunters out.
+- **Breeding:** two adult tame animals of the same kind, female and male, that were fed not long ago and stand close together have young. The young one belongs to the owner of its mother. It has to grow up before it gives anything or has young itself.
+- **Grazers** give more than meat: females can be **milked** every now and then, which stills hunger and thirst. All can be **shorn** with something that has an edge, which yields a fur each time.
+- Every adult tame animal **carries** up to 4 items for you.
+- **Tame hunters** protect their owner and its close family. They go for whoever attacks or robs them, and for wild hunters nearby.
+- Anybody can milk, shear, unload or kill a tame animal it can reach. That counts as theft or is noticed like an attack.
 
 ## Material, tools and building
 - Trees and rocks can be broken down into pieces of wood and stone. Some pieces lie around from the start. Digging lowers the ground by one level and yields earth.
