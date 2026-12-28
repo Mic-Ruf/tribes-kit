@@ -7,7 +7,7 @@
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
-Size and shape of the land, number and position of ponds, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and weather, the length of day and night, how fast food spoils, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
+Size and shape of the land, number and position of ponds, lakes, rivers, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and weather, the length of day and night, how fast food spoils, how filling berries and meat are, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
 
 ## Creatures
 - Each tribe starts with 6 unrelated adults: 3 women and 3 men. They differ in strength, memory slots and sleep need, but every tribe gets exactly the same 6 profiles.
@@ -25,6 +25,7 @@ Size and shape of the land, number and position of ponds, berry bushes, forests 
 ## The world
 - The map is a grid of cells with whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
 - Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
+- Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
 
@@ -42,6 +43,7 @@ Size and shape of the land, number and position of ponds, berry bushes, forests 
 ## Food
 - Berries and meat spoil once they are picked or lie around. Berries on the bush stay fresh.
 - Cooking next to a fire makes food more filling, keeps it fresh longer, and makes meat safe. Drying needs daylight without rain, and keeps food fresh longest.
+- How much hunger a berry or a piece of meat takes away differs from planet to planet. Creatures can see it on the food they carry.
 - Raw meat makes ill sometimes, spoiled food often. Illness costs health for a while and passes.
 
 ## Clean water

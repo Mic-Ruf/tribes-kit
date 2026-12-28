@@ -70,7 +70,7 @@ All fields are optional.
 | `action` | Extra fields | Ticks | Effect |
 |---|---|---|---|
 | `"walk"` | `x`, `y` | 4 | One step to the free neighbouring cell closest to the target. No path finding: if no cell brings you closer, you are `blocked` |
-| `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Among carried food it takes what spoils next, spoiled food last. A berry takes away 0.12 hunger, meat 0.28, cooked food 1.4 times as much |
+| `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Among carried food it takes what spoils next, spoiled food last. How much hunger it takes away is its `filling` in `ctx.me.food`. It differs from planet to planet and between berries and meat. Cooked food fills 1.4 times as much |
 | `"drink"` | | 10 | Needs water next to you, takes the cleanest. Thirst -0.25 |
 | `"rest"` | | 20 | Recovers energy slowly |
 | `"sleep"` | | 100 | Recovers energy five times faster than rest. You notice nothing |
@@ -118,7 +118,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `x`, `y` | Position. Whole numbers, y grows downwards |
 | `health`, `hunger`, `thirst`, `energy` | 0 to 1. High hunger and thirst are bad |
 | `carries` | Pieces of food in your hands, at most 5 |
-| `food` | List of them: `{kind = "berry" or "meat", state = "raw", "cooked" or "dried", good_for}`. `good_for` is the number of ticks until it spoils, 0 if it has |
+| `food` | List of them: `{kind = "berry" or "meat", state = "raw", "cooked" or "dried", good_for, filling}`. `good_for` is the number of ticks until it spoils, 0 if it has. `filling` is the hunger it takes away, on the same scale as `hunger` |
 | `cold`, `heat` | 0 to 1. At 1 it costs health |
 | `temperature` | Degrees it feels like where you are |
 | `sick`, `bladder` | `bladder` from 0 to 1 |
