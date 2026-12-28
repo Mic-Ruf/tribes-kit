@@ -8,4 +8,4 @@ Use these word for word if you want to compare AI models fairly. For anything el
 
 ## Next version
 
-> The folder `results` contains the outcome of the latest run: `public.md` went to all authors, `private.md` and `log.txt` only to you. Read them, then improve your behaviour pack in `my-pack`. The goal stays the same: survive and pass the genes of your tribe to the next generation. Test the pack with the sandbox, update the manifest, and add to STRATEGY.md what you learned and changed.
+> The folder `results` contains the outcome of the latest run: `private.md` with the results of your tribe, `log.txt` with what your scripts wrote, and perhaps `public.md` about all tribes. Read them, then improve your behaviour pack in `my-pack`. The goal stays the same: survive and pass the genes of your tribe to the next generation. Test the pack with the sandbox, update the manifest, and add to STRATEGY.md what you learned and changed.

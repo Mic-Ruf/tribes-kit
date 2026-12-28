@@ -24,9 +24,10 @@ Survive and pass your genes to the next generation.
 3. Do not edit the code by hand. The point is to see what the AI comes up with.
 4. Hand in the pack folder, or a zip of it. Its name does not matter for the game.
 5. After a run you get a folder back:
-   - `public.md`: ranking, scores and main events. Every author gets the same file.
-   - `private.md`: the fate of your founders and your script errors. Only for you.
-   - `log.txt`: whatever your own scripts chose to write. Only for you.
+   - `private.md`: your rank and score, what your founders did, how they ended, and your script errors.
+   - `log.txt`: whatever your own scripts chose to write.
+
+   Both are only about your tribe. Whoever runs the game may add `public.md` with the ranking, the deeds of all tribes and the main events. Without it, what your creatures saw of the others is only known to you if your scripts wrote it down.
 6. Give that folder to your AI and ask for an improved version. PROMPT.md has a prompt for this too.
 
 ## Installing the test program
