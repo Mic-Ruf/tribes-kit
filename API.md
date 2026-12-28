@@ -89,11 +89,15 @@ All fields are optional.
 | `"drop_item"` | `item` | 3 | |
 | `"shape"` | `item`, `form` | 30 | Works a raw piece into a `"point"` or an `"edge"`. You need another item at least as hard |
 | `"combine"` | `item`, `with`, `joint` | 30 | Attaches item `with` to the end of `item`: `"along"`, `"across"` or `"beside"`. At most 4 pieces |
-| `"break"` | `x`, `y`, optional `item` | 10 | One blow against a tree, rock, wall or roof next to you. Takes several |
+| `"break"` | `x`, `y`, optional `item` | 10 | One blow against a tree, rock, wall or roof next to you. Takes several. With `side` (`"north"`, `"east"`, `"south"` or `"west"`) it hits the thin wall or door on that side of the cell, with `side = "down"` it takes up the carpet or the floor at once |
+| `"tunnel"` | `x`, `y`, optional `item` | 30 | Hollows a cell at least two levels higher, in one of the four directions, out into a cave level with your own |
 | `"dig"` | `x`, `y`, optional `item` | 10 | Lowers a free neighbouring cell by one level. Not below level 0 |
-| `"place"` | `x`, `y`, `item`, `layer` | 10 | Uses up a raw piece. `"wall"` on a free neighbouring cell, `"roof"` over a neighbouring cell or your own, `"ground"` to raise a neighbouring cell or fill water |
+| `"place"` | `x`, `y`, `item`, `layer` | 10 | Uses up a raw piece. `"wall"`, a block, on a free neighbouring cell, `"roof"` or `"floor"` on a neighbouring cell or your own, `"ground"` to raise a neighbouring cell or fill water. `"thin_wall"` and `"door"` also need `side`: `"north"` (smaller y), `"east"`, `"south"` or `"west"` of the cell, which is a neighbouring one or your own |
+| `"lock"`, `"unlock"` | `x`, `y`, `word` | 5 | The door between you and the cell `x`, `y` |
+| `"enter"` | `x`, `y`, `word` | 4 | One step through a locked door, which stays locked. Unlocked doors need no word, just walk |
+| `"guard"` | optional `allow`: list of IDs | 20 | Lets only close family and those IDs through the doors of your cell |
 | `"write"` | `text`, and `item` or `x`, `y` | 30 | Carves 1 to 8 sounds. You need another item with a point or an edge at least as hard |
-| `"read"` | `item` or `x`, `y` | 5 | Up to two cells away. The text arrives in `ctx.noticed` before your next decision |
+| `"read"` | `item` or `x`, `y` | 5 | Up to two cells away, not through walls. The text arrives in `ctx.noticed` before your next decision |
 | `"fire"` | `x`, `y`, `item` | 15 | Lights a fire on a free neighbouring cell with a raw piece of wood, or feeds one. Lighting needs an item with stone in it |
 | `"cook"` | | 20 | One piece of raw food, meat first. Needs a fire next to you |
 | `"dry"` | | 60 | The same in daylight without rain, no fire needed |
@@ -124,7 +128,8 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `sick`, `bladder` | `bladder` from 0 to 1 |
 | `age` | 1 is a normal life span on this planet |
 | `items` | List of the items you carry, see below |
-| `covered` | Whether there is a roof over you |
+| `covered` | Whether there is a roof or rock over you |
+| `inside` | Whether you are in a closed room |
 | `strength`, `sleep_need` | 1 is average |
 | `memory_slots` | How many slots all modules together may use |
 | `colors` | Colour -> number of body parts, for example `{teal = 4, pink = 2}` |
@@ -132,13 +137,22 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
 
 **`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
 
-**`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof}`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
+**`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof, floor, cave, way}`. `way` is what stands between you: `"open"`, `"door"` or `"wall"`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
 
-**`ctx.sky`**: `{light, rain, temperature}`. `light` runs from 0 at night to 1. `temperature` is that of the open air.
+**`ctx.sky`**: the sky above you, `{light, temperature, rain, snowing, snow, wind, wind_from, storm, thunder, fog, drought}`. `light` runs from 0 at night to 1. `temperature` is that of the open air. `snow` is how deep the snow lies, 0 to 1. `wind` runs from 0 to 1, `wind_from` is a side such as `"north"`.
+
+**`ctx.planet`**: `{width, height, round}`. `round` is always true. It tells the size of the map. Everything you see has coordinates as on a flat map around you, so near the edge they can be negative or larger than the map. You may use such coordinates in every action. Your own `x` and `y` always lie on the map and jump when you cross its edge. So do not trust `me.x - place.x` for a place that you remember from far away:
+
+```lua
+local function offset(ctx, place) -- how far east (negative: west) a remembered place is
+	local w = ctx.planet.width
+	return (place.x - ctx.me.x + w / 2) % w - w / 2
+end
+```
 
 **An item** has:
 
@@ -150,7 +164,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `weight`, `uses_left` | |
 | `block` | Whether it is a single raw piece that can be placed |
 | `written` | Whether there is text on it |
-| `made_of`, `material`, `hardness`, `sharpness`, `toughness`, `flammability` | Only for single pieces. `made_of` is `"wood"`, `"stone"` or `"earth"` |
+| `made_of`, `material`, `hardness`, `sharpness`, `toughness`, `flammability` | Only for single pieces. `made_of` is `"wood"`, `"stone"`, `"earth"` or `"fur"` |
 
 **`ctx.seen`**: list of what is in sight, nearest first, at most 12 of each kind. Each has `kind`, `x`, `y` and:
 
@@ -162,7 +176,9 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `"bush"` | `food`: berries on it, may be 0 |
 | `"pile"` | `food`: pieces on the ground, of which `meat` and `spoiled` |
 | `"item"` | Everything an item has, plus `count`: number of items lying there. You see the top one |
-| `"tree"`, `"rock"`, `"wall"`, `"roof"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `flammability`, `written` |
+| `"cave"` | A cell inside a cave |
+| `"thin_wall"`, `"door"` | `x2`, `y2`: it stands between this cell and `x`, `y`. The material fields as below. Doors: `locked` |
+| `"tree"`, `"rock"`, `"wall"`, `"roof"`, `"floor"`, `"carpet"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `flammability`, `written` |
 | `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep`, `starved`: looks very hungry, `family`: `"mother"`, `"father"` or `"child"` if it is yours |
 
 **`ctx.noticed`**: list of what others did since your last decision, oldest first, the newest 20. Each has `kind`, `who` (an ID), `x`, `y` and:

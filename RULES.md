@@ -7,13 +7,13 @@
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
-Size and shape of the land, number and position of ponds, lakes, rivers, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and weather, the length of day and night, how fast food spoils, how filling berries and meat are, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
+Size and shape of the land, how warm it is near the equator and at the poles, where it is dry or wet, number and position of ponds, lakes, rivers, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and how often each kind of weather comes, the length of day and night, how fast food spoils, how filling berries and meat are, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
 
 ## Creatures
 - Each tribe starts with 6 unrelated adults: 3 women and 3 men. They differ in strength, memory slots and sleep need, but every tribe gets exactly the same 6 profiles.
 - Needs: hunger, thirst and energy. Health drops while hunger or thirst is at its maximum and recovers while both are below half.
 - At zero energy a creature falls asleep on the spot.
-- Causes of death: starvation, thirst, cold, heat, illness, injury, animals, old age.
+- Causes of death: starvation, thirst, cold, heat, illness, injury, animals, lightning, old age.
 - A creature knows its own age, can see whether somebody looks starved, and recognises its own parents and children on sight.
 - Every creature has a permanent ID that everyone who sees it can recognise. It is a random number and says nothing about tribe, age or family. IDs and tribe colours are different in every run.
 
@@ -23,16 +23,24 @@ Size and shape of the land, number and position of ponds, lakes, rivers, berry b
 - Sleepers notice nothing. A theft from a sleeper stays unknown to it. An attack wakes it up.
 
 ## The world
-- The map is a grid of cells with whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
+- The planet is round. The map is a grid of cells, `width` to the east and `height` to the south. Whoever walks on in one direction comes back to the start. Beyond the northern and southern end of the map lies the other side of the pole.
+- It is day on one side of the planet while it is night on the other. Most planets are colder at the poles, a few are not. There are deserts, grassland, forests, jungles and ice.
+- Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
 - Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
 - Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
 
 ## Weather and warmth
-- Every run starts in the morning. Nights are dark and colder. Rain comes and goes.
+- Nights are dark and colder. The time of day depends on where you are, so some tribes start in the morning and others at night. The climate is about the same for all of them.
+- Rain comes and goes. When it is cold it snows instead. Snow stays for a while, makes walking slow, and berries grow slower.
+- Wind cools you. Anything solid on the side it comes from helps. In a storm walking is slower, and light roofs can break.
+- Lightning strikes high places. It sets trees and wooden roofs on fire and badly hurts whoever stands there without a roof.
+- In a heat wave you get thirsty faster. In a drought berries grow much slower. In fog you do not see far.
 - A body cools down or overheats when it feels colder or warmer than is comfortable for a while. If that goes on, it takes damage. Otherwise it recovers.
-- A roof keeps rain off and holds warmth. Each solid thing or high step in the eight cells around makes it hold better, against cold and heat alike. Walls without a roof help only a little.
+- **A closed room** keeps cold, heat, wind and wet out: walls, doors, blocks or steep ground on all four sides of every cell, and a roof or rock above. Light material insulates better, heavy material withstands storms better. Rooms may have up to 40 cells.
+- A roof alone keeps rain off. Each solid thing or high step around it helps a little.
+- **Caves** lie in steep hillsides. Inside there is no weather, and it is neither hot in summer nor cold in winter. But it is dark, so you see little without a fire.
 - A fire warms everything within 2 cells.
 
 ## Fire
@@ -51,7 +59,7 @@ Size and shape of the land, number and position of ponds, lakes, rivers, berry b
 - This soils the ground, and next to water mostly the water. Dirt spreads through connected water, rain washes it in from the banks, and it fades with time. Drinking dirty water can make ill. You can see how dirty water is.
 
 ## Animals
-- **Grazers** are harmless and run away from anybody awake who comes close. Killed, they leave meat.
+- **Grazers** are harmless and run away from anybody awake who comes close. Killed, they leave meat and a fur.
 - **Hunters** attack creatures, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt. They leave meat, too.
 - New animals appear out of sight as long as the land can feed them.
 
@@ -69,9 +77,20 @@ Size and shape of the land, number and position of ponds, lakes, rivers, berry b
   - Tools wear out: the last piece comes off.
 - You can read off what a finished item can do.
 - Every blow loses some of its power to the hardness of the material. Against something too hard, a weak tool or bare hands do nothing at all.
-- A raw piece can be placed as a wall, as a roof, or as ground one level higher. Placed in water it makes land.
-- A roof needs a wall, tree or rock nearby to hold it, directly or through one other roof. If the support goes, the roof falls down.
-- Walls keep creatures out, or in. They can be torn down like trees.
+- A raw piece can be placed in several ways:
+  - **thin wall**: on the edge between two cells. Both cells stay free.
+  - **door**: a thin wall that creatures can walk through, but no animal. Closed for wind, cold and hands.
+  - **floor**: how warm it is depends on the material. Light wood keeps the cold of the ground out, stone is even colder than bare earth. One sleeps better on a warm floor and worse on a cold one.
+  - **carpet**: fur, laid like a floor. Very warm. It can lie on any floor or on the bare ground.
+  - **roof**: over a cell.
+  - **block**: fills a whole cell. Insulates better than a thin wall and lasts longer.
+  - **ground**: one level higher. In water it makes land.
+- Diagonal steps need a corner without any thin walls.
+- **Locks**: a door can be locked with a word of 1 to 4 sounds. Whoever knows the word gets through or can unlock it. Words can be told, overheard and written down. A locked door cannot get a new word before it is unlocked. Children slip through every door.
+- **Guards**: whoever stands guard next to a door lets nobody through except close family and those it names, not even with the right word.
+- With a good tool you can dig a tunnel into a hillside at least two levels higher than you. That makes a cave.
+- A roof needs a wall, thin wall, door, tree or rock nearby to hold it, directly or through one other roof. If the support goes, the roof falls down.
+- Walls and doors keep creatures out, or in. They can be torn down like trees. You can see others and what is behind them, but not touch, build, dig, light or read anything there. Two blocks or steep rocks that touch at a corner leave no gap either, two trees do.
 
 ## Writing
 - With a point or an edge that is hard enough you can carve 1 to 8 sounds into items, trees, rocks, walls and roofs. The text stays. Everyone can see that something is written there, and read it from close by. What it means is up to the reader.
