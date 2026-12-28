@@ -65,12 +65,12 @@ All fields are optional.
 
 ### Actions
 
-"Next to" includes diagonals. Ticks are how long the creature is busy.
+"Next to" includes diagonals. An action takes effect at once, then the creature is busy for the given number of ticks. So whoever has moved out of reach before an attack starts is not hit.
 
 | `action` | Extra fields | Ticks | Effect |
 |---|---|---|---|
 | `"walk"` | `x`, `y` | 4 | One step to the free neighbouring cell closest to the target. No path finding: if no cell brings you closer, you are `blocked` |
-| `"eat"` | | 10 | Eats a carried berry, otherwise one from a bush next to you. Hunger -0.12 |
+| `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Hunger -0.12 |
 | `"drink"` | | 10 | Needs water next to you. Thirst -0.25 |
 | `"rest"` | | 20 | Recovers energy slowly |
 | `"sleep"` | | 100 | Recovers energy five times faster than rest. You notice nothing |
@@ -123,9 +123,9 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack).
 
-**`ctx.ways`**: list of `{x, y}`, the neighbouring cells you could walk to right now.
+**`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
 
 **`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof}`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
 
@@ -166,7 +166,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 **`ctx.memory`**: this module's memory, see below.
 
-**`ctx.tunables`**: the numbers from your manifest.
+**`ctx.tunables`**: the numbers from your manifest. A module always gets those of its own author, also inside a child that mixes modules of several authors.
 
 ## Memory
 
@@ -175,7 +175,7 @@ Nothing else survives between two calls: globals, local variables and closures a
 - One slot is one named entry, for example `memory.water = {x = 3, y = 5}`.
 - A slot holds a number, a boolean, a text of up to 16 bytes, or a table with up to 4 numbers or booleans. Names have up to 16 bytes.
 - All modules of a creature share the slots in `ctx.me.memory_slots`. If your new content does not fit, the module keeps its old memory and you get an error in your log. The number differs between creatures and planets, so decide what matters most.
-- In children who learned from several authors, modules of others use slots too.
+- In children who learned from several authors, modules of others use slots too, and you cannot see how many. If a slot is not vital, leave some room.
 
 ```lua
 local mem = ctx.memory

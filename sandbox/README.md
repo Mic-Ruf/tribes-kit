@@ -10,7 +10,7 @@ sandbox/bin/tribes-sandbox test my-pack
 ```
 
 - `validate` checks manifest and syntax and calls every module in a few made-up situations.
-- `test` plays a complete run and prints script errors, how often each module was asked and chosen, the CPU use, what your founders did, and the last lines of your log.
+- `test` plays a complete run and prints script errors, how often each module was asked and chosen, the CPU use, what your founders and their descendants did and died of, and the last lines of your log. The module table counts your code in every creature that uses it, so modules that spread further have more calls.
 
 Options for `test`:
 
@@ -18,9 +18,11 @@ Options for `test`:
 |---|---|
 | `--log FILE` | Saves your complete log |
 | `--seed N` | Other random numbers on the same map |
+| `--seeds N` | Runs N seeds at once and prints a table |
+| `--hard yes` | Fewer bushes and fewer memory slots |
 | `--ticks N` | Stops earlier |
 | `--partner PACK` | Another pack instead of the dummy tribe |
 
-Exit code 0 means no errors.
+Exit code 0 means no script errors. A rejected memory ("memory full") counts as an error.
 
 The program is not a copy of the real game. Surviving here says little about surviving there.

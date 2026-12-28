@@ -59,12 +59,14 @@ Size and shape of the land, number and position of ponds, berry bushes, forests 
 
 ## Family
 - A woman and a man, both adults, can mate if both choose each other. Not possible: direct ancestors or descendants, siblings and half siblings, or while the woman is pregnant.
-- Mating costs both of them food. A pregnant woman gets hungry faster and walks slower. If she dies, the unborn child dies too.
+- One of them courts and waits a moment. If the other one courts back during that time, it works. Being noticed is enough, they do not have to start together.
+- Mating costs both of them food. Pregnancy lasts 2400 ticks. Fertility does not end with age. A pregnant woman gets hungry faster and walks slower. If she dies, the unborn child dies too.
 - Children belong to no tribe. They only have parents. Parents may come from different tribes.
-- Children are weaker and follow instincts: eat, drink, sleep, stay near the mother. **Small children cannot pick berries.** Somebody has to hand them food. If the mother is dead, they stay with whoever feeds them.
+- Children are weaker and follow instincts: eat, drink, sleep, stay near the mother. **In the first part of childhood they cannot pick berries.** Somebody has to hand them food. They eat what they are given and drink by themselves when water is near. If the mother is dead, they stay with whoever feeds them.
 
 ## What children learn
-- Children watch the adults around them. When a child grows up, it gets each behaviour module (see API.md) from the adult it saw most often in that activity, whoever that was.
+- Children watch the adults around them. At short, regular intervals every waking child takes note of each adult in sight and of the module that chose the adult's current action, whatever that action is, even idling. When it grows up, it gets each behaviour module (see API.md) from the adult it saw most often using that module, whoever that was. Speaking also counts for `language`.
+- A module that never gets to choose the action is never seen.
 - Modules it never saw in action come from its mother or its father, chosen at random for each module.
 - So your code can end up in other people's children, together with modules of other authors, and your grandchildren may behave like strangers.
 
