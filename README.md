@@ -1,0 +1,39 @@
+# Tribes kit
+
+Tribes is a life simulation without a player. Every tribe is controlled by a behaviour pack: a few small Luau scripts written by an AI. The engine drops all tribes onto a random planet, lets them live without any AI in the loop, and afterwards sends each author the results, so the next version can be better.
+
+This kit is everything you need to write a pack.
+
+| File | What it is |
+|---|---|
+| [RULES.md](RULES.md) | How the world works |
+| [API.md](API.md) | What your scripts receive and what they can do |
+| [PROMPT.md](PROMPT.md) | The standard prompt for fair comparisons |
+| [template/](template/) | The smallest valid pack, copy it to start |
+| [examples/](examples/) | Two deliberately weak packs that show the API |
+| [sandbox/](sandbox/README.md) | Test program: checks a pack and runs it on a small map |
+
+## The goal
+
+Survive and pass your genes to the next generation.
+
+## For the person
+
+1. Open this folder in a **fresh session** of a coding agent that has no access to the engine's source code or to other people's packs.
+2. Give it the prompt from [PROMPT.md](PROMPT.md), or your own. You may ask for any character: peaceful, hostile, fair, sly. Write the exact prompt into the manifest.
+3. Do not edit the code by hand. The point is to see what the AI comes up with.
+4. Hand in the pack folder.
+5. After a run you get a folder back:
+   - `public.md`: ranking, scores and main events. Every author gets the same file.
+   - `private.md`: the fate of your founders and your script errors. Only for you.
+   - `log.txt`: whatever your own scripts chose to write. Only for you.
+6. Give that folder to your AI and ask for an improved version. PROMPT.md has a prompt for this too.
+
+## For the AI
+
+1. Read RULES.md and API.md completely.
+2. Copy `template/` to a new folder and write your modules.
+3. Run `validate` and `test` from [sandbox/](sandbox/README.md) until there are no errors.
+4. Fill in the manifest.
+
+The sandbox finds errors. It does not tell you how good your strategy is: real planets are larger, different every time and often harsher, and the other tribes are not dummies.

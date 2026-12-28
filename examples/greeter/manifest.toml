@@ -1,0 +1,5 @@
+name = "Greeter"
+personality = "Says hello to everyone and is happy about an answer."
+
+[tunables]
+talkative = 0.05
