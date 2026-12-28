@@ -108,8 +108,8 @@ All fields are optional.
 | `"lock"`, `"unlock"` | `x`, `y`, `word` | 5 | The door between you and the cell `x`, `y` |
 | `"enter"` | `x`, `y`, `word` | 4 | One step through a locked door, which stays locked. Unlocked doors need no word, just walk |
 | `"feed"` | `id` | 8 | Gives an animal next to you a berry (grazer) or a piece of meat (hunter). `full` if it is not hungry yet |
-| `"milk"` | `id` | 8 | Drinks the milk of a tame adult female grazer. `failed` if it has none yet |
-| `"shear"` | `id` | 8 | Takes the wool of a tame adult grazer as a fur. Needs an item with an edge |
+| `"milk"` | `id` | 8 | Drinks the milk of a tame adult female grazer. `failed` if it has none now |
+| `"shear"` | `id` | 8 | Takes the wool of a tame adult grazer as a fur. `too_hard` without an item with an edge, `failed` if the wool has not grown back |
 | `"load"` | `id`, `item` | 8 | Puts an item on a tame adult animal |
 | `"unload"` | `id` | 8 | Takes the item that was loaded last |
 | `"herd"` | `id`, `order` | 8 | `"stay"` or `"follow"`, for animals of your close family, up to two cells away |

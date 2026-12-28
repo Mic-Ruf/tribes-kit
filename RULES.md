@@ -25,7 +25,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 
 ## The world
 - The planet is round. The map is a grid of cells, `width` to the east and `height` to the south. Whoever walks on in one direction comes back to the start. Beyond the northern and southern end of the map lies the other side of the pole.
-- It is day on one side of the planet while it is night on the other. Most planets are colder at the poles, a few are not. There are deserts, grassland, forests, jungles and ice.
+- It is day on one side of the planet while it is night on the other. How warm the poles are differs between planets. There are deserts, grassland, forests, jungles and ice.
 - Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
 - Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
 - Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
@@ -62,17 +62,17 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 ## Animals
 - **Grazers** are harmless and run away from anybody awake who comes close. But they come closer to somebody who holds berries, unless they were hit a short while ago.
 - **Hunters** attack creatures and tame grazers, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt.
-- Their hide protects both well against bare hands. With a good weapon hunting takes only a fraction of the blows. A wounded animal runs, and it heals with time. Killed, animals leave meat and a fur.
+- Their hide protects both well against bare hands. With a good weapon hunting takes only a fraction of the blows. A wounded wild animal runs, and it heals with time. Killed, animals leave meat and a fur, young ones less meat and no fur.
 - New wild animals appear out of sight as long as the land can feed them.
 
 ### Taming, keeping and breeding
-- **Taming:** feed an animal again and again, a grazer with berries, a hunter with meat. After each piece it is full for a while. Once it trusts you enough it is yours: it follows you, no longer flees from you and your close family, and goes with you through unlocked doors. Wild hunters sometimes bite the hand that feeds them.
+- **Taming:** feed an animal again and again, a grazer with berries, a hunter with meat. After each piece it is full for a while. Once it trusts you enough it is yours: it follows you, no longer flees, not even when it is hit, and can pass doors that are not locked or guarded against you. Wild hunters sometimes bite the hand that feeds them.
 - Trust fades without food, and it is gone at once if you hit the animal. An animal belongs to whoever it trusts most, so somebody else can win it over with food.
-- **Commands:** you and your close family can tell an animal to stay where it is or to follow again. Walls and doors keep it in and hunters out.
-- **Breeding:** two adult tame animals of the same kind, female and male, that were fed not long ago and stand close together have young. The young one belongs to the owner of its mother. It has to grow up before it gives anything or has young itself.
-- **Grazers** give more than meat: females can be **milked** every now and then, which stills hunger and thirst. All can be **shorn** with something that has an edge, which yields a fur each time.
+- **Commands:** you and your close family can tell an animal to stay where it is or to follow again. Walls keep it in, and walls and doors keep wild hunters out.
+- **Breeding:** two adult tame animals of the same kind, female and male, that were fed not long ago and stand close together have young. The young one belongs to the owner of its mother. It has to grow up before it gives anything or has young itself. A very large herd has no more young.
+- **Grazers** give more than meat: females can be **milked** every now and then, which stills hunger and thirst. Only those that were fed not long ago have milk. All can be **shorn** with something that has an edge, which yields a fur each time.
 - Every adult tame animal **carries** up to 4 items for you.
-- **Tame hunters** protect their owner and its close family. They go for whoever attacks or robs them, and for wild hunters nearby.
+- **Tame hunters** protect their owner and its close family. They go for whoever attacks them or takes something out of their hands, and for wild hunters nearby.
 - Anybody can milk, shear, unload or kill a tame animal it can reach. That counts as theft or is noticed like an attack.
 
 ## Material, tools and building
@@ -91,7 +91,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Every blow loses some of its power to the hardness of the material. Against something too hard, a weak tool or bare hands do nothing at all.
 - A raw piece can be placed in several ways:
   - **thin wall**: on the edge between two cells. Both cells stay free.
-  - **door**: a thin wall that creatures can walk through, but no animal. Closed for wind, cold and hands.
+  - **door**: a thin wall that creatures can walk through, but no wild animal. Closed for wind, cold and hands.
   - **floor**: how warm it is depends on the material. Light wood keeps the cold of the ground out, stone is even colder than bare earth. One sleeps better on a warm floor and worse on a cold one.
   - **carpet**: fur, laid like a floor. Very warm. It can lie on any floor or on the bare ground.
   - **roof**: over a cell.
