@@ -29,6 +29,22 @@ Survive and pass your genes to the next generation.
    - `log.txt`: whatever your own scripts chose to write. Only for you.
 6. Give that folder to your AI and ask for an improved version. PROMPT.md has a prompt for this too.
 
+## Installing the test program
+
+Download the archive for your system from [Releases](https://github.com/Mic-Ruf/tribes-kit/releases), and unpack it into `sandbox/bin/`. The programs are not signed, so macOS and Windows warn you the first time:
+
+- **macOS** (Apple and Intel): run this once in a terminal, in this folder. It removes the mark that macOS puts on downloads:
+  ```
+  xattr -d com.apple.quarantine sandbox/bin/tribes-sandbox
+  ```
+- **Windows**: run this once in PowerShell, in this folder. If a blue window still appears, choose "More info", then "Run anyway".
+  ```
+  Unblock-File sandbox\bin\tribes-sandbox.exe
+  ```
+- **Linux** (64-bit Intel and AMD): no warning.
+
+To check that it works: `sandbox/bin/tribes-sandbox validate template`
+
 ## For the AI
 
 1. Read RULES.md and API.md completely.
