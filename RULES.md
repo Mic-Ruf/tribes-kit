@@ -24,7 +24,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Whoever is robbed or attacked while awake and only resting is interrupted and can decide at once. It knows who did it. What happens then is up to its scripts: nothing happens by itself. It could take the food back, run after the thief, strike, call others, remember the ID, warn its family, lock its door, or forgive.
 
 ## The world
-- The planet is round. The map is a grid of cells, `width` to the east and `height` to the south. Whoever walks on in one direction comes back to the start. Beyond the northern and southern end of the map lies the other side of the pole.
+- The planet is round. Its surface consists of six square faces, like a blown up cube: four around the equator and one around each pole. All cells have about the same size. Whoever walks on in one direction comes back to the start.
 - It is day on one side of the planet while it is night on the other. How warm the poles are differs between planets. There are deserts, grassland, forests, jungles and ice.
 - Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
 - Walking and running manage one level up or down. Climbing manages two levels and is tiring. Whoever walks somewhere climbs by itself where there is no other way nearby. Jumping crosses one cell, for example a ditch or a strip of water. Running and jumping are tiring, too.

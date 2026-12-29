@@ -166,28 +166,26 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 **`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell or squeezes past you in the same tick.
 
-**`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof, floor, cave, way}`. `way` is what stands between you: `"open"`, `"door"` or `"wall"`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
+**`ctx.around`**: the cells around you, nearly always eight, as `{x, y, height, water, free, roof, floor, cave, way}`. `way` is what stands between you: `"open"`, `"door"` or `"wall"`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
 
 **`ctx.sky`**: the sky above you, `{light, temperature, rain, snowing, snow, wind, wind_from, storm, thunder, fog, drought}`. `light` runs from 0 at night to 1. `temperature` is that of the open air. `snow` is how deep the snow lies, 0 to 1. `wind` runs from 0 to 1, `wind_from` is a side such as `"north"`.
 
-**`ctx.planet`**: `{width, height, round}`. `round` is always true. It tells the size of the map. Everything you see has coordinates as on a flat map around you, so near the edge they can be negative or larger than the map. You may use such coordinates in every action. Your own `x` and `y` always lie on the map and jump when you cross its edge. `walk` and all other actions find the right cell either way. But do not trust `me.x - place.x` for a place that you remember from far away, neither around the planet nor across a pole:
+**`ctx.planet`**: `{width, height, round}`. `round` is always true. The surface of the planet consists of six square faces, like a blown up cube, and all cells have about the same size. Four faces lie side by side around the equator: `x` from 0 to `width - 1`, which is 4 times `height`, and `y` from 0 to `height - 1`. The other two lie around the poles and have larger coordinates.
+
+Everything you see has coordinates as on a flat map around you, so near the edge of a face they can be negative or go beyond it. You may use and remember such coordinates like any others, `walk` and all other actions find the right cell. Your own `x` and `y` always lie on a face and jump when you cross its edge, and the map can be turned there. So never compare coordinates that you remember with your own, such as `me.x - place.x`. Use `offset`, a function that every module except `learn` can call:
 
 ```lua
--- How far east and south of you a remembered place is, on the shortest way. Negative: west and north.
-local function offset(ctx, place)
-	local me, w, h = ctx.me, ctx.planet.width, ctx.planet.height
-	local east, south, best
-	-- The place itself, and the same place seen across the northern and the southern pole.
-	for _, p in { { place.x, place.y }, { place.x + w / 2, -1 - place.y }, { place.x + w / 2, 2 * h - 1 - place.y } } do
-		local dx, dy = (p[1] - me.x + w / 2) % w - w / 2, p[2] - me.y
-		local far = dx * dx + dy * dy
-		if not best or far < best then
-			east, south, best = dx, dy, far
-		end
-	end
-	return east, south
-end
+-- How far east and south of you a place is. Negative: west and north.
+local east, south = offset(place)  -- any table with x and y
+local steps = math.max(math.abs(east), math.abs(south))
+-- The same place as if you saw it from here
+local x, y = ctx.me.x + east, ctx.me.y + south
 ```
+
+- The coordinates of what you see right now, and of `ctx.ways` and `ctx.around`, can be compared with your own directly.
+- Your own `x` and `y` are never negative and always below `6 * height`. Coordinates of what you see are at least -50 and below `6 * height + 50`.
+- On the two faces around the poles "north" and "south" are only names for smaller and larger `y`.
+- Three faces meet at each corner of a face. A cell right there has seven neighbours instead of eight, and close by a place can be reached a little faster than `offset` tells.
 
 **An item** has:
 
@@ -305,6 +303,8 @@ return M
 - `math`: `abs ceil clamp floor fmod huge max min modf pi random round sign sqrt`
 - `string`: `byte char find format gmatch gsub len lower match rep reverse split sub upper`
 - `table`: `clear clone concat create find freeze insert isfrozen pack remove sort unpack`
+
+- `offset(place)`: how far east and south of you a place is, see `ctx.planet`
 
 There is no `print`, `require`, `os`, `io`, `coroutine` or `debug`. Use `log` to see what is going on.
 
