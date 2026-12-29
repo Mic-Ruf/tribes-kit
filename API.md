@@ -172,7 +172,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 **`ctx.planet`**: `{width, height, round}`. `round` is always true. The surface of the planet consists of six square faces, like a blown up cube, and all cells have about the same size. Four faces lie side by side around the equator: `x` from 0 to `width - 1`, which is 4 times `height`, and `y` from 0 to `height - 1`. The other two lie around the poles and have larger coordinates.
 
-Everything you see has coordinates as on a flat map around you, so near the edge of a face they can be negative or go beyond it. You may use and remember such coordinates like any others, `walk` and all other actions find the right cell. Your own `x` and `y` always lie on a face and jump when you cross its edge, and the map can be turned there. So never compare coordinates that you remember with your own, such as `me.x - place.x`. Use `offset`, a function that every module except `learn` can call:
+Everything you see has coordinates as on a flat map around you, so near the edge of a face they can be negative or go beyond it. You may use and remember such coordinates like any others, `walk` and all other actions find the right cell. Your own `x` and `y` always lie on a face and jump when you cross its edge, and the map can be turned there. So the same cell can have several coordinates. Never compare coordinates that you remember with your own, such as `me.x - place.x`, or with those of something in sight, and do not use them as names of places. Convert remembered places first with `offset`, a function that every module except `learn` can call:
 
 ```lua
 -- How far east and south of you a place is. Negative: west and north.
@@ -185,7 +185,7 @@ local x, y = ctx.me.x + east, ctx.me.y + south
 - The coordinates of what you see right now, and of `ctx.ways` and `ctx.around`, can be compared with your own directly.
 - Your own `x` and `y` are never negative and always below `6 * height`. Coordinates of what you see are at least -50 and below `6 * height + 50`.
 - On the two faces around the poles "north" and "south" are only names for smaller and larger `y`.
-- Three faces meet at each corner of a face. A cell right there has seven neighbours instead of eight, and close by a place can be reached a little faster than `offset` tells.
+- Three faces meet at each corner of a face. A cell right there has seven neighbours instead of eight. Close by, the shortest way may lead around the corner over the third face, and then it can be as short as half of what `offset` and the coordinates in `ctx.seen` tell. So you may see things there that seem farther away than you can see.
 
 **An item** has:
 
@@ -210,7 +210,7 @@ local x, y = ctx.me.x + east, ctx.me.y + south
 | `"pile"` | `food`: pieces on the ground, of which `meat` and `spoiled` |
 | `"item"` | Everything an item has, plus `count`: number of items lying there. You see the top one |
 | `"cave"` | A cell inside a cave |
-| `"thin_wall"`, `"door"` | `x2`, `y2`: it stands between this cell and `x`, `y`. The material fields as below. Doors: `locked` |
+| `"thin_wall"`, `"door"` | `side`: on which side of the cell `x`, `y` it stands, such as `"north"`. `x2`, `y2`: the cell on the other side. The material fields as below. Doors: `locked` |
 | `"tree"`, `"rock"`, `"wall"`, `"roof"`, `"floor"`, `"carpet"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `flammability`, `written` |
 | `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep`, `starved`: looks very hungry, `family`: `"mother"`, `"father"` or `"child"` if it is yours, `held_by`: ID of the adult that carries this child |
 
