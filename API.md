@@ -81,15 +81,18 @@ All fields are optional.
 
 | `action` | Extra fields | Ticks | Effect |
 |---|---|---|---|
-| `"walk"` | `x`, `y` | 4 | One step to the free neighbouring cell closest to the target. No path finding: if no cell brings you closer, you are `blocked` |
+| `"walk"` | `x`, `y` | 4 | One step on the way to the target, however far away it is. You find your way around obstacles as far as you have seen the land before. Where you have never been you hope for free land, so the first try can lead into a dead end. Keep the same target until you are there. Where there is no other way nearby you climb a step of up to two levels, which is as slow and tiring as `climb`. In a narrow place you squeeze past others and change places with them, but not with guards and animals. Something solid, such as water or a bush, is reached when you stand next to it. `blocked` if you get no closer. A path that you plan yourself, cell by cell, sees only what is in sight |
 | `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Among carried food it takes what spoils next, spoiled food last. How much hunger it takes away is its `filling` in `ctx.me.food`. It differs from planet to planet and between berries and meat. Cooked food fills 1.4 times as much |
-| `"drink"` | | 10 | Needs water next to you, takes the cleanest. Thirst -0.25 |
+| `"drink"` | | 10 | Needs water next to you, takes the cleanest. `nothing_there` also if a wall or two blocks that touch at a corner are in between: then go to another side of it, `walk` finds one. Thirst -0.25 |
 | `"rest"` | | 20 | Recovers energy slowly |
 | `"sleep"` | | 100 | Recovers energy five times faster than rest. You notice nothing |
 | `"idle"` | | 5 | Nothing |
 | `"pick_up"` | | 5 | One piece of food from the ground on or next to your cell, the freshest first, otherwise a berry from a bush next to you |
 | `"drop"` | | 3 | Puts one piece of food on the ground, the oldest first |
 | `"give"` | `id`, optional `item` | 5 | One berry, or the item, to a creature next to you |
+| `"lift"` | `id` | 5 | Takes a child next to you into your arms. `full` unless your hands are empty: no food, no items. `unsuitable` if it is grown up or already in somebody's arms |
+| `"put_down"` | | 5 | Sets the child down on a free cell next to you |
+| `"nurse"` | | 20 | Only a mother with her own child in her arms. It stills the child's hunger and thirst and makes you hungrier and thirstier. `failed` if you are too hungry or thirsty yourself, `full` if the child needs nothing |
 | `"grab"` | `id` | 8 | Tries to take one berry from a creature next to you |
 | `"attack"` | `id`, optional `item` | 8 | Hits a creature or animal next to you, or two cells away if the item has reach 2. Costs some energy |
 | `"say"` | `word`, optional `id` | 5 | 1 to 4 sounds written together, for example `"kamu"`. With `id` you point at a creature in sight while you speak, or at yourself. `nothing_there` if you do not see it, then nothing is said |
@@ -152,11 +155,14 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `memory_slots` | How many slots all modules together may use |
 | `colors` | Colour -> number of body parts, for example `{teal = 4, pink = 2}` |
 | `pregnant` | |
+| `holding` | ID of the child in your arms, otherwise `nil` |
 | `generation` | 1 for founders. A child is one generation further than its younger parent |
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
 `last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack), `robbed` (interrupted because somebody grabbed something from you or tried to).
+
+**Carrying a child:** you can `walk`, `rest`, `idle`, `nurse` and `put_down`. `run` is only a walk. Any other action sets the child down first, on a free cell next to you, and `blocked` if there is none. So a child in your arms never keeps another module from doing its work, but every such action ends the carrying.
 
 **`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
 
@@ -164,12 +170,22 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 **`ctx.sky`**: the sky above you, `{light, temperature, rain, snowing, snow, wind, wind_from, storm, thunder, fog, drought}`. `light` runs from 0 at night to 1. `temperature` is that of the open air. `snow` is how deep the snow lies, 0 to 1. `wind` runs from 0 to 1, `wind_from` is a side such as `"north"`.
 
-**`ctx.planet`**: `{width, height, round}`. `round` is always true. It tells the size of the map. Everything you see has coordinates as on a flat map around you, so near the edge they can be negative or larger than the map. You may use such coordinates in every action. Your own `x` and `y` always lie on the map and jump when you cross its edge. So do not trust `me.x - place.x` for a place that you remember from far away:
+**`ctx.planet`**: `{width, height, round}`. `round` is always true. It tells the size of the map. Everything you see has coordinates as on a flat map around you, so near the edge they can be negative or larger than the map. You may use such coordinates in every action. Your own `x` and `y` always lie on the map and jump when you cross its edge. `walk` and all other actions find the right cell either way. But do not trust `me.x - place.x` for a place that you remember from far away, neither around the planet nor across a pole:
 
 ```lua
-local function offset(ctx, place) -- how far east (negative: west) a remembered place is
-	local w = ctx.planet.width
-	return (place.x - ctx.me.x + w / 2) % w - w / 2
+-- How far east and south of you a remembered place is, on the shortest way. Negative: west and north.
+local function offset(ctx, place)
+	local me, w, h = ctx.me, ctx.planet.width, ctx.planet.height
+	local east, south, best
+	-- The place itself, and the same place seen across the northern and the southern pole.
+	for _, p in { { place.x, place.y }, { place.x + w / 2, -1 - place.y }, { place.x + w / 2, 2 * h - 1 - place.y } } do
+		local dx, dy = (p[1] - me.x + w / 2) % w - w / 2, p[2] - me.y
+		local far = dx * dx + dy * dy
+		if not best or far < best then
+			east, south, best = dx, dy, far
+		end
+	end
+	return east, south
 end
 ```
 
@@ -198,7 +214,7 @@ end
 | `"cave"` | A cell inside a cave |
 | `"thin_wall"`, `"door"` | `x2`, `y2`: it stands between this cell and `x`, `y`. The material fields as below. Doors: `locked` |
 | `"tree"`, `"rock"`, `"wall"`, `"roof"`, `"floor"`, `"carpet"` | `made_of`, `material`, `hardness`, `weight`, `sharpness`, `toughness`, `flammability`, `written` |
-| `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep`, `starved`: looks very hungry, `family`: `"mother"`, `"father"` or `"child"` if it is yours |
+| `"creature"` | `id`, `sex`, `colors`, `child`, `pregnant`, `carries`, `asleep`, `starved`: looks very hungry, `family`: `"mother"`, `"father"` or `"child"` if it is yours, `held_by`: ID of the adult that carries this child |
 
 **`ctx.noticed`**: list of what others did since your last decision, oldest first, the newest 20. Each has `kind`, `who` (an ID), `x`, `y` and:
 
@@ -208,6 +224,7 @@ end
 | `"grab"` | `whom`, `success`. Also when somebody takes milk, wool or load from an animal of `whom` |
 | `"say"` | `word`, and `whom` if the speaker pointed at somebody and you see both of them |
 | `"emote"` | `poses` |
+| `"lift"` | `whom`: the child that `who` took into its arms |
 | `"birth"` | `child`: ID of the newborn. A mother also notices her own |
 | `"die"` | |
 | `"read"` | `text`: what you have just read yourself |

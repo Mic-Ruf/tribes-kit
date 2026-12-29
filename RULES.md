@@ -122,7 +122,10 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - One of them courts and waits a moment. If the other one courts back during that time, it works. Being noticed is enough, they do not have to start together.
 - Mating costs both of them food. Pregnancy lasts 2400 ticks. Fertility does not end with age. A pregnant woman gets hungry faster and walks slower. If she dies, the unborn child dies too.
 - Children belong to no tribe. They only have parents. Parents may come from different tribes.
-- Children are weaker and follow instincts: eat, drink, sleep, stay near the mother. **In the first part of childhood they cannot pick berries.** Somebody has to hand them food. They eat what they are given and drink by themselves when water is near. If the mother is dead, they stay with whoever feeds them.
+- Children are weaker and follow instincts: run from wild hunters and from whoever hurts them, if possible towards a parent, eat, drink, sleep, stay near the mother. Without anybody in sight they wander about and look for others. **In the first part of childhood they cannot pick berries.** Somebody has to hand them food. They eat what they are given and drink by themselves when water is near. If the mother is dead, they stay with whoever feeds them.
+- **Carrying:** an adult with empty hands can take a child next to it into its arms, also that of somebody else. Everyone in sight notices. Meanwhile it can only walk, stand, sit and put the child down. Whoever does something else, falls asleep or dies lets go of the child.
+- A carried child rests, sleeps, eats what it holds, and learns from what it sees. Hunters go for the adult, not for the child in its arms.
+- **Nursing:** a mother can feed her own child while she carries it, also when there are no berries. It costs her food and water.
 
 ## What children learn
 - Children watch the adults around them. At short, regular intervals every waking child takes note of each adult in sight and of the module that chose the adult's current action, whatever that action is, even idling. When it grows up, it gets each behaviour module (see API.md) from the adult it saw most often using that module, whoever that was. Speaking also counts for `language`.
