@@ -81,7 +81,7 @@ All fields are optional.
 
 | `action` | Extra fields | Ticks | Effect |
 |---|---|---|---|
-| `"walk"` | `x`, `y` | 4 | One step on the way to the target, however far away it is. You find your way around obstacles as far as you have seen the land before. Where you have never been you hope for free land, so the first try can lead into a dead end. Keep the same target until you are there. Where there is no other way nearby you climb a step of up to two levels, which is as slow and tiring as `climb`. In a narrow place you squeeze past others and change places with them, but not with guards and animals. Something solid, such as water or a bush, is reached when you stand next to it. `blocked` if you get no closer. A path that you plan yourself, cell by cell, sees only what is in sight |
+| `"walk"` | `x`, `y` | 4 | One step on the way to the target, however far away it is. You find your way around obstacles, going by the land as you last saw it. Where you have never been you hope for free land, so the first try can lead into a dead end. Keep the same target until you are there. Where there is no other way nearby you climb a step of up to two levels, which is as slow and tiring as `climb`. In a narrow place you squeeze past others and change places with them, but not in a door, and not with guards, sleepers and animals. Something solid, such as water or a bush, is reached when you stand next to it. `blocked` if you get no closer. A path that you plan yourself, cell by cell, sees only what is in sight |
 | `"eat"` | | 10 | Eats a carried berry **first**, and one from a bush next to you only with empty hands. Among carried food it takes what spoils next, spoiled food last. How much hunger it takes away is its `filling` in `ctx.me.food`. It differs from planet to planet and between berries and meat. Cooked food fills 1.4 times as much |
 | `"drink"` | | 10 | Needs water next to you, takes the cleanest. `nothing_there` also if a wall or two blocks that touch at a corner are in between: then go to another side of it, `walk` finds one. Thirst -0.25 |
 | `"rest"` | | 20 | Recovers energy slowly |
@@ -91,8 +91,8 @@ All fields are optional.
 | `"drop"` | | 3 | Puts one piece of food on the ground, the oldest first |
 | `"give"` | `id`, optional `item` | 5 | One berry, or the item, to a creature next to you |
 | `"lift"` | `id` | 5 | Takes a child next to you into your arms. `full` unless your hands are empty: no food, no items. `unsuitable` if it is grown up or already in somebody's arms |
-| `"put_down"` | | 5 | Sets the child down on a free cell next to you |
-| `"nurse"` | | 20 | Only a mother with her own child in her arms. It stills the child's hunger and thirst and makes you hungrier and thirstier. `failed` if you are too hungry or thirsty yourself, `full` if the child needs nothing |
+| `"put_down"` | | 5 | Sets the child down on a free cell next to you. `nothing_there` if you carry none, `blocked` without a free cell |
+| `"nurse"` | | 20 | Only a mother with her own child in her arms. It stills the child's hunger and thirst and makes you hungrier and thirstier. `failed` if you are too hungry or thirsty yourself, `full` if the child is hardly hungry or thirsty, `unsuitable` if it is not yours, `nothing_there` if you carry none |
 | `"grab"` | `id` | 8 | Tries to take one berry from a creature next to you |
 | `"attack"` | `id`, optional `item` | 8 | Hits a creature or animal next to you, or two cells away if the item has reach 2. Costs some energy |
 | `"say"` | `word`, optional `id` | 5 | 1 to 4 sounds written together, for example `"kamu"`. With `id` you point at a creature in sight while you speak, or at yourself. `nothing_there` if you do not see it, then nothing is said |
@@ -164,7 +164,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 
 **Carrying a child:** you can `walk`, `rest`, `idle`, `nurse` and `put_down`. `run` is only a walk. Any other action sets the child down first, on a free cell next to you, and `blocked` if there is none. So a child in your arms never keeps another module from doing its work, but every such action ends the carrying.
 
-**`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell in the same tick.
+**`ctx.ways`**: list of `{x, y}`, the neighbouring cells, diagonals included, that you could walk to right now. Walking to one of them goes exactly there, unless somebody else takes the cell or squeezes past you in the same tick.
 
 **`ctx.around`**: the eight cells around you as `{x, y, height, water, free, roof, floor, cave, way}`. `way` is what stands between you: `"open"`, `"door"` or `"wall"`. `height` is relative to your own cell. `free` means no water and nothing in the way, but the cell may still be too high to walk to.
 

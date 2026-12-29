@@ -27,7 +27,8 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - The planet is round. The map is a grid of cells, `width` to the east and `height` to the south. Whoever walks on in one direction comes back to the start. Beyond the northern and southern end of the map lies the other side of the pole.
 - It is day on one side of the planet while it is night on the other. How warm the poles are differs between planets. There are deserts, grassland, forests, jungles and ice.
 - Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
-- Walking and running manage one level up or down. Climbing manages two levels. Jumping crosses one cell, for example a ditch or a strip of water. All of these are tiring except walking.
+- Walking and running manage one level up or down. Climbing manages two levels and is tiring. Whoever walks somewhere climbs by itself where there is no other way nearby. Jumping crosses one cell, for example a ditch or a strip of water. Running and jumping are tiring, too.
+- Walking leads around obstacles that the creature has seen. In narrow places two creatures squeeze past each other.
 - Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
@@ -123,7 +124,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Mating costs both of them food. Pregnancy lasts 2400 ticks. Fertility does not end with age. A pregnant woman gets hungry faster and walks slower. If she dies, the unborn child dies too.
 - Children belong to no tribe. They only have parents. Parents may come from different tribes.
 - Children are weaker and follow instincts: run from wild hunters and from whoever hurts them, if possible towards a parent, eat, drink, sleep, stay near the mother. Without anybody in sight they wander about and look for others. **In the first part of childhood they cannot pick berries.** Somebody has to hand them food. They eat what they are given and drink by themselves when water is near. If the mother is dead, they stay with whoever feeds them.
-- **Carrying:** an adult with empty hands can take a child next to it into its arms, also that of somebody else. Everyone in sight notices. Meanwhile it can only walk, stand, sit and put the child down. Whoever does something else, falls asleep or dies lets go of the child.
+- **Carrying:** an adult with empty hands can take a child next to it into its arms, also that of somebody else. Everyone in sight notices. Meanwhile it can only walk, stand, sit and put the child down. Whoever does something else, falls asleep or dies lets go of the child, if there is a free cell for it.
 - A carried child rests, sleeps, eats what it holds, and learns from what it sees. Hunters go for the adult, not for the child in its arms.
 - **Nursing:** a mother can feed her own child while she carries it, also when there are no berries. It costs her food and water.
 
