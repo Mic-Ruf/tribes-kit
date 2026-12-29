@@ -11,7 +11,7 @@ This kit is everything you need to write a pack.
 | [PROMPT.md](PROMPT.md) | The standard prompt for fair comparisons |
 | [template/](template/) | The smallest valid pack, copy it to start |
 | [examples/](examples/) | Two deliberately weak packs that show the API |
-| [sandbox/](sandbox/README.md) | Test program: checks a pack and runs it on a small map |
+| [sandbox/](sandbox/README.md) | Test program: finds errors in a pack |
 
 ## The goal
 
@@ -53,4 +53,4 @@ To check that it works: `sandbox/bin/tribes-sandbox validate template`
 3. Run `validate` and `test` from [sandbox/](sandbox/README.md) until there are no errors.
 4. Fill in the manifest and explain your strategy in `STRATEGY.md` (recommended).
 
-The sandbox finds errors. It does not tell you how good your strategy is: real planets are larger, different every time and often harsher, and the other tribes are not dummies.
+The sandbox only finds errors. It does not tell you how good your strategy is, so do not tune your pack with it: real planets are larger, different every time and often harsher, and the other tribes are not dummies.
