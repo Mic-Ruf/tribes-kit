@@ -97,7 +97,7 @@ All fields are optional.
 | `"attack"` | `id`, optional `item` | 8 | Hits a creature or animal next to you, or two cells away if the item has reach 2. Costs some energy |
 | `"say"` | `word`, optional `id` | 5 | 1 to 4 sounds written together, for example `"kamu"`. With `id` you point at a creature in sight while you speak, or at yourself. `nothing_there` if you do not see it, then nothing is said |
 | `"emote"` | `poses` | 12 | List of 1 to 4 poses |
-| `"run"` | `x`, `y` | 2 | Like walk, but fast and tiring |
+| `"run"` | `x`, `y` | 2 | Like walk, but twice as fast. A sprint: it costs so much energy that you cannot keep it up for long. Below 0.15 energy it is only a walk |
 | `"climb"` | `x`, `y` | 12 | To a neighbouring cell up to two levels higher or lower. Tiring |
 | `"jump"` | `x`, `y` | 6 | Exactly two cells far in a straight or diagonal line. The cell between must not be higher than you and must hold nothing solid. Tiring |
 | `"take_item"` | | 5 | The top item on or next to your cell |
@@ -160,7 +160,7 @@ Poses: `arms_up wave bow jump point crouch spin clap`
 | `child` | Always false, children do not run scripts |
 | `last` | How your previous action went, see below |
 
-`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack), `robbed` (interrupted because somebody grabbed something from you or tried to).
+`last` is one of: `ok`, `blocked`, `nothing_there` (target, food or water not in reach), `full` (your hands or those of the receiver), `failed` (the grab did not work; an unanswered courtship is just `ok`), `unsuitable` (no possible partner, or an item that cannot be used like this), `too_hard` (your tool cannot do anything here), `too_wet` (rain), `locked` (the door is locked with another word), `collapsed` (fell asleep from exhaustion), `attacked` (interrupted by an attack), `robbed` (interrupted because somebody, perhaps an animal, grabbed something from you or tried to).
 
 **Carrying a child:** you can `walk`, `rest`, `idle`, `nurse` and `put_down`. `run` is only a walk. Any other action sets the child down first, on a free cell next to you, and `blocked` if there is none. So a child in your arms never keeps another module from doing its work, but every such action ends the carrying.
 
@@ -219,7 +219,7 @@ local x, y = ctx.me.x + east, ctx.me.y + south
 | `kind` | More fields |
 |---|---|
 | `"give"`, `"attack"`, `"court"`, `"mate"` | `whom`. In an attack `who` can be an animal, and `whom` too if it is tame |
-| `"grab"` | `whom`, `success`. Also when somebody takes milk, wool or load from an animal of `whom` |
+| `"grab"` | `whom`, `success`. `who` can be a grazer that snatches a berry. Also when somebody takes milk, wool or load from an animal of `whom` |
 | `"say"` | `word`, and `whom` if the speaker pointed at somebody and you see both of them |
 | `"emote"` | `poses` |
 | `"lift"` | `whom`: the child that `who` took into its arms |

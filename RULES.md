@@ -27,7 +27,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - The planet is round. Its surface consists of six square faces, like a blown up cube: four around the equator and one around each pole. All cells have about the same size. Whoever walks on in one direction comes back to the start.
 - It is day on one side of the planet while it is night on the other. How warm the poles are differs between planets. There are deserts, grassland, forests, jungles and ice.
 - Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
-- Walking and running manage one level up or down. Climbing manages two levels and is tiring. Whoever walks somewhere climbs by itself where there is no other way nearby. Jumping crosses one cell, for example a ditch or a strip of water. Running and jumping are tiring, too.
+- Walking and running manage one level up or down. Climbing manages two levels and is tiring. Whoever walks somewhere climbs by itself where there is no other way nearby. Jumping crosses one cell, for example a ditch or a strip of water. Running is a sprint: it is very exhausting, and whoever is nearly out of energy can only walk. Jumping is tiring, too.
 - Walking leads around obstacles that the creature has seen. In narrow places two creatures squeeze past each other.
 - Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
 - Berries grow back slowly on bushes. A bush holds at most 6.
@@ -61,8 +61,10 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - This soils the ground, and next to water mostly the water. Dirt spreads through connected water, rain washes it in from the banks, and it fades with time. Drinking dirty water can make ill. You can see how dirty water is.
 
 ## Animals
-- **Grazers** are harmless and run away from anybody awake who comes close. But they come closer to somebody who holds berries, unless they were hit a short while ago.
-- **Hunters** attack creatures and tame grazers, above all at night. By day they only bite what comes very close. They stay away from fires, cannot pass walls, and flee when badly hurt.
+- **Grazers** do not hurt anybody and run away from hunters and from anybody awake who comes close. Now and then they want berries: from a bush, from the ground, or out of somebody's hands. So they come closer to somebody who holds berries, unless they were hit a short while ago. Feed them in time, or they snatch one and run. Sleepers and unguarded stores are easy prey for them.
+- **Hunters** hunt because they are hungry: creatures and grazers, wild or tame. They notice grazers from afar at any time, creatures from afar only at night and by day only when these come very close.
+- A hunter is faster than somebody who walks and slower than an adult who runs. If it does not get a bite for a while it gives up and rests. After a kill it is full and leaves everybody alone for a long time. You can see whether an animal is hungry.
+- Hunters stay away from fires, cannot pass walls, and flee when badly hurt.
 - Their hide protects both well against bare hands. With a good weapon hunting takes only a fraction of the blows. A wounded wild animal runs, and it heals with time. Killed, animals leave meat and a fur, young ones less meat and no fur.
 - New wild animals appear out of sight as long as the land can feed them.
 
@@ -124,7 +126,7 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Mating costs both of them food. Pregnancy lasts 2400 ticks. Fertility does not end with age. A pregnant woman gets hungry faster and walks slower. If she dies, the unborn child dies too.
 - Children belong to no tribe. They only have parents. Parents may come from different tribes.
 - Children are weaker and follow instincts: flee from wild hunters and from whoever hurts them, if possible towards a parent, eat, drink, sleep, stay near the mother. Without anybody in sight they wander about and look for others. **In the first part of childhood they cannot pick berries.** Somebody has to hand them food. They eat what they are given and drink by themselves when water is near. If the mother is dead, they stay with whoever feeds them.
-- **Children cannot save themselves.** In the first part of childhood they only toddle, later they run, but a hunter is always faster. Adults outrun it easily. A bite is far worse for a small child than for an adult. A child that is alone when a hunter finds it is usually lost, so somebody has to be near, carry it, keep hunters away, or offer it fire or walls.
+- **Children cannot save themselves.** In the first part of childhood they only toddle, later they run, but a hunter is always faster. A bite is far worse for a small child than for an adult. A child that is alone when a hunter finds it is usually lost, so somebody has to be near, carry it, keep hunters away, or offer it fire or walls.
 - **Carrying:** an adult with empty hands can take a child next to it into its arms, also that of somebody else. Everyone in sight notices. Meanwhile it can only walk, stand, sit and put the child down. Whoever does something else, falls asleep or dies lets go of the child, if there is a free cell for it.
 - A carried child rests, sleeps, eats what it holds, and learns from what it sees. Hunters go for the adult, not for the child in its arms.
 - **Nursing:** a mother can feed her own child while she carries it, also when there are no berries. It costs her food and water.
