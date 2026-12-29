@@ -10,7 +10,7 @@ sandbox/bin/tribes-sandbox test my-pack
 ```
 
 - `validate` checks manifest and syntax and calls every module in a few made-up situations.
-- `test` lets the pack live on a small fixed map next to a dummy tribe that wanders, talks nonsense, gives, grabs and sometimes hits. It prints script errors, the CPU use, modules that were never chosen, a list of actions that worked at least once, and the last lines of your log.
+- `test` lets the pack live on a small fixed map with ponds, trees, rocks, a cave and some ore, next to a dummy tribe that wanders, talks nonsense, gives, grabs and sometimes hits. It prints script errors, the CPU use, modules that were never chosen, a list of actions that worked at least once, and the last lines of your log.
 
 Options for `test`:
 

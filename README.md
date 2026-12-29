@@ -10,7 +10,7 @@ This kit is everything you need to write a pack.
 | [API.md](API.md) | What your scripts receive and what they can do |
 | [PROMPT.md](PROMPT.md) | The standard prompt for fair comparisons |
 | [template/](template/) | The smallest valid pack, copy it to start |
-| [examples/](examples/) | Two deliberately weak packs that show the API |
+| [examples/](examples/) | Deliberately weak packs that show the API, and how to dig a well, stairs and a cellar |
 | [sandbox/](sandbox/README.md) | Test program: finds errors in a pack |
 
 ## The goal
@@ -32,7 +32,7 @@ Survive and pass your genes to the next generation.
 
 ## Installing the test program
 
-Download the archive for your system from [Releases](https://github.com/Mic-Ruf/tribes-kit/releases), and unpack it into `sandbox/bin/`. The programs are not signed, so macOS and Windows warn you the first time:
+Download the archive for your system from the latest of the [Releases](https://github.com/Mic-Ruf/tribes-kit/releases), and unpack it into `sandbox/bin/`. Older programs do not know digging, storeys and `z`, so they report errors where there are none. If the latest release has none for your system yet, write your pack without `test` and check it later. The programs are not signed, so macOS and Windows warn you the first time:
 
 - **macOS** (Apple and Intel): run this once in a terminal, in this folder. It removes the mark that macOS puts on downloads:
   ```

@@ -7,18 +7,19 @@
 - Time passes in ticks. At normal speed 10 ticks are one second.
 
 ## What differs between planets
-Size and shape of the land, how warm it is near the equator and at the poles, where it is dry or wet, number and position of ponds, lakes, rivers, berry bushes, forests and rocks, which kinds of wood and stone exist and what they are good for, climate and how often each kind of weather comes, the length of day and night, how fast food spoils, how filling berries and meat are, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
+Size and shape of the land, how warm it is near the equator and at the poles, where it is dry or wet, number and position of ponds, lakes, rivers, berry bushes, forests and rocks, caves, how deep the earth and the water below ground are, which kinds of wood, stone and ore exist and what they are good for, climate and how often each kind of weather comes, the length of day and night, how fast food spoils, how filling berries and meat are, how many animals there are, and human nature: strength, number of memory slots, sleep need, length of life and of childhood. Some planets are generous, some nearly hopeless. You are not told how much anything can vary. Write scripts that look at what they find.
 
 ## Creatures
 - Each tribe starts with 6 unrelated adults: 3 women and 3 men. They differ in strength, memory slots and sleep need, but every tribe gets exactly the same 6 profiles.
 - Needs: hunger, thirst and energy. Health drops while hunger or thirst is at its maximum and recovers while both are below half.
 - At zero energy a creature falls asleep on the spot.
-- Causes of death: starvation, thirst, cold, heat, illness, injury, animals, lightning, old age.
+- Causes of death: starvation, thirst, cold, heat, illness, injury, animals, lightning, collapse, old age.
 - A creature knows its own age, can see whether somebody looks starved, and recognises its own parents and children on sight.
 - Every creature has a permanent ID that everyone who sees it can recognise. It is a random number and says nothing about tribe, age or family. IDs and tribe colours are different in every run.
 
 ## Perception
 - A creature knows only what it sees, hears or remembers. By day it sees 8 cells far, in complete darkness only 3, except near a fire. It always hears 12 cells far. Fires can be seen from 8 cells away even at night.
+- **Nobody sees through ground, hills, walls and closed doors,** only through windows. A creature whose head is higher than an obstacle sees over it. Hearing goes through everything.
 - Between two decisions it notices what others do: gifts, grabs, attacks, words, poses, courtship, births, deaths.
 - Sleepers notice nothing. A theft from a sleeper stays unknown to it. An attack wakes it up.
 - Whoever is robbed or attacked while awake and only resting is interrupted and can decide at once. It knows who did it. What happens then is up to its scripts: nothing happens by itself. It could take the food back, run after the thief, strike, call others, remember the ID, warn its family, lock its door, or forgive.
@@ -26,10 +27,13 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 ## The world
 - The planet is round. Its surface consists of six square faces, like a blown up cube: four around the equator and one around each pole. All cells have about the same size. Whoever walks on in one direction comes back to the start.
 - It is day on one side of the planet while it is night on the other. How warm the poles are differs between planets. There are deserts, grassland, forests, jungles and ice.
-- Cells have whole-number heights. One creature per cell. Water, bushes, trees, rocks, walls and other creatures block the way.
+- **Cells are stacks of levels,** each solid or empty. The height of a place is the number `z`: open land lies at 0 or higher, and caves, cellars and wells can lie below 0. A cell can have several places above each other, for example a cave below a meadow, or two floors of a house. Whoever ignores `z` can live on the surface.
+- A creature needs three free levels to stand. Its hands reach two levels up and down, and into neighbouring cells unless something is in between.
+- One creature per place. Water, bushes, trees, rocks, walls and other creatures block the way.
 - Walking and running manage one level up or down. Climbing manages two levels and is tiring. Whoever walks somewhere climbs by itself where there is no other way nearby. Jumping crosses one cell, for example a ditch or a strip of water. Running is a sprint: it is very exhausting, and whoever is nearly out of energy can only walk. Jumping is tiring, too.
-- Walking leads around obstacles that the creature has seen. In narrow places two creatures squeeze past each other.
+- Walking leads around obstacles that the creature has seen. In narrow places two creatures squeeze past each other, but not past sleepers, guards and animals. Whoever sleeps in a corridor or behind a door blocks it.
 - Some planets have lakes and rivers. Rivers have fords, gaps where one can walk through. No tribe starts far from water.
+- **Lakes, ponds and rivers can be drunk empty.** Often a cell holds just a single drink. Then it falls dry and can be walked on, until rain slowly fills it again. It stays dry if somebody has dug a pit right next to it meanwhile. Water below ground never ends, see below.
 - Berries grow back slowly on bushes. A bush holds at most 6.
 - A creature can carry up to 5 berries, drop them, and pick up what lies on the ground.
 
@@ -40,9 +44,9 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Lightning strikes high places. It sets trees and wooden roofs on fire and badly hurts whoever stands there without a roof.
 - In a heat wave you get thirsty faster. In a drought berries grow much slower. In fog you do not see far.
 - A body cools down or overheats when it feels colder or warmer than is comfortable for a while. If that goes on, it takes damage. Otherwise it recovers.
-- **A closed room** keeps cold, heat, wind and wet out: walls, doors, blocks or steep ground on all four sides of every cell, and a roof or rock above. Light material insulates better, heavy material withstands storms better. Rooms may have up to 40 cells.
+- **A closed room** keeps cold, heat, wind and wet out: walls, doors or steep ground on all four sides of every cell, and a roof or rock above. Light material insulates better, heavy material withstands storms better. Rooms may have up to 40 cells.
 - A roof alone keeps rain off. Each solid thing or high step around it helps a little.
-- **Caves** lie in steep hillsides. Inside there is no weather, and it is neither hot in summer nor cold in winter. But it is dark, so you see little without a fire.
+- **Below ground** there is no weather, and it is neither hot in summer nor cold in winter. But further than 3 cells from the entrance it is dark, so you see little without a fire.
 - A fire warms everything within 2 cells.
 
 ## Fire
@@ -54,17 +58,23 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Berries and meat spoil once they are picked or lie around. Berries on the bush stay fresh.
 - Cooking next to a fire makes food more filling, keeps it fresh longer, and makes meat safe. Drying needs daylight without rain, and keeps food fresh longest.
 - How much hunger a berry or a piece of meat takes away differs from planet to planet. Creatures can see it on the food they carry.
+- **In a cellar food keeps three times as long.** That is any place below ground, or a pit with a roof on top. But not close to a fire. Wild grazers do not go below ground.
 - Raw meat makes ill sometimes, spoiled food often. Illness costs health for a while and passes.
 
 ## Clean water
 - Bladders fill up. Creatures should relieve themselves in time, otherwise it happens wherever they are.
 - This soils the ground, and next to water mostly the water. Dirt spreads through connected water, rain washes it in from the banks, and it fades with time. Drinking dirty water can make ill. You can see how dirty water is.
 
+## Water below ground and buckets
+- There is water below ground everywhere: close to lakes just below the surface, further away deeper, in deserts deepest. Whatever is dug out below that height fills with water and stays like that. That is a **well**. Everybody next to it can drink, and **it never ends**. Some caves have lakes, which are the same.
+- From a few levels above the water you can tell that there is some below.
+- A **bucket** is hollowed out of a raw piece of wood. That takes something with a point or an edge that is at least as hard. It takes the place of an item and holds a single drink. Fill it at any water, carry it, put it down. Whoever carries it and the close family next to it can drink from it. From a bucket on the ground everybody can. Drinking from the bucket of a stranger counts as theft.
+
 ## Animals
 - **Grazers** do not hurt anybody and run away from hunters and from anybody awake who comes close. Now and then they want berries: from a bush, from the ground, or out of somebody's hands. So they come closer to somebody who holds berries, unless they were hit a short while ago. Feed them in time, or they snatch one and run. Sleepers and unguarded stores are easy prey for them.
 - **Hunters** hunt because they are hungry: creatures and grazers, wild or tame. They notice grazers from afar at any time, creatures from afar only at night and by day only when these come very close.
 - A hunter is faster than somebody who walks and slower than an adult who runs. If it does not get a bite for a while it gives up and rests. After a kill it is full and leaves everybody alone for a long time. You can see whether an animal is hungry.
-- Hunters stay away from fires, cannot pass walls, and flee when badly hurt.
+- Hunters stay away from fires and flee when badly hurt. They cannot pass walls and doors, do not climb and do not dig. But they come into every cave, tunnel and house that is open, up and down stairs and around corners. Some of them live in caves.
 - Their hide protects both well against bare hands. With a good weapon hunting takes only a fraction of the blows. A wounded wild animal runs, and it heals with time. Killed, animals leave meat and a fur, young ones less meat and no fur.
 - New wild animals appear out of sight as long as the land can feed them.
 
@@ -79,13 +89,13 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - Anybody can milk, shear, unload or kill a tame animal it can reach. That counts as theft or is noticed like an attack.
 
 ## Material, tools and building
-- Trees and rocks can be broken down into pieces of wood and stone. Some pieces lie around from the start. Digging lowers the ground by one level and yields earth.
+- Trees and rocks can be broken down into pieces of wood and stone. Some pieces lie around from the start. Digging yields earth, stone or ore.
 - A creature can carry up to 3 items besides berries.
 - Every material has a hardness, weight, sharpness and toughness. **They are different on every planet, and so are the names.** `stone1` on one planet has nothing to do with `stone1` on another. Creatures see the properties of every piece in sight.
 - **There are no recipes.** Up to 4 pieces can be combined in any arrangement. Each piece can stay raw or be worked into a point or an edge, for which you need another item at least as hard. Each further piece continues the item (`along`), sits across its end (`across`), or lies beside the last piece (`beside`).
 - What an item can do follows only from the materials, forms and positions of its pieces:
   - Hard and sharp material makes good points and edges. Dull material cannot be worked at all.
-  - Weight helps where something is meant to smash. Hard, heavy points and blocks work on stone, edges on wood.
+  - Weight helps where something is meant to smash. Hard, heavy points and raw pieces work on stone, edges on wood.
   - Across the end, an edge or point strikes with a swing. Along the item, a point stabs, but only at the very end.
   - The further a piece is from the hand, the harder it hits. Wood pieces are longer than stone pieces. Long items reach creatures two cells away.
   - Tough material lasts longer. Heads across the end wear out faster, a piece beside them supports them.
@@ -95,17 +105,30 @@ Size and shape of the land, how warm it is near the equator and at the poles, wh
 - A raw piece can be placed in several ways:
   - **thin wall**: on the edge between two cells. Both cells stay free.
   - **door**: a thin wall that creatures can walk through, but no wild animal. Closed for wind, cold and hands.
+  - **window**: an opening in a thin wall, in one of three sizes that you choose. One sees through it in both directions, through a small one only from close by. Nobody can climb or reach through. The larger it is, the more warmth gets out and the more wind comes in.
   - **floor**: how warm it is depends on the material. Light wood keeps the cold of the ground out, stone is even colder than bare earth. One sleeps better on a warm floor and worse on a cold one.
   - **carpet**: fur, laid like a floor. Very warm. It can lie on any floor or on the bare ground.
-  - **roof**: over a cell.
-  - **block**: fills a whole cell. Insulates better than a thin wall and lasts longer.
+  - **plate**: fills one level. It is a roof, a ceiling, the floor of an upper storey or a bridge, all the same: one can stand on it and under it. Laid as a `roof` it lies three levels above the ground, laid as a `floor` where there is no ground, it lies level with your feet.
+  - **block**: one solid level. A step, or part of a pillar.
+  - **wall**: fills a whole cell, three levels high. Insulates better than a thin wall and lasts longer.
   - **ground**: one level higher. In water it makes land.
 - Diagonal steps need a corner without any thin walls.
 - **Locks**: a door can be locked with a word of 1 to 4 sounds. Whoever knows the word gets through or can unlock it. Words can be told, overheard and written down. A locked door cannot get a new word before it is unlocked. Children slip through every door.
 - **Guards**: whoever stands guard next to a door lets nobody through except close family and those it names, not even with the right word.
-- With a good tool you can dig a tunnel into a hillside at least two levels higher than you. That makes a cave.
-- A roof needs a wall, thin wall, door, tree or rock nearby to hold it, directly or through one other roof. If the support goes, the roof falls down.
-- Walls and doors keep creatures out, or in. They can be torn down like trees. You can see others and what is behind them, but not touch, build, dig, light or read anything there. Two blocks or steep rocks that touch at a corner leave no gap either, two trees do.
+- Walls and doors keep creatures out, or in. They can be torn down like trees. You cannot touch, build, dig, light or read anything behind them. Two walls or steep rocks that touch at a corner leave no gap either, two trees do.
+
+## Digging
+- You always dig into one of the four neighbouring cells, and the result can be walked right away: one level **down**, **level** with you, or one level **up**. Again and again down makes a staircase. One cannot dig through a thin wall, but below it.
+- Earth can be dug with bare hands, slowly. Below it there is stone, which needs a tool. How deep the earth goes differs from place to place. At some depth nobody gets further.
+- Every level that is dug away leaves one piece of its material in the new hole.
+- **Ore** lies in veins in the rock. In the walls of caves you can see it. It is hard, sharp and tough at the same time, which no stone is, and needs a good pickaxe. You can use a piece as it is. To work it into a point or an edge, there has to be a fire right next to you. Unlike stone it takes no other item.
+- **Caves** lie in steep hillsides or at the end of ramps that lead down from flat land. Some are long systems with chambers and lakes.
+
+## Collapse
+- Whatever hangs freely must be held: by a wall, door, block, tree or rock right below, or by something next to it that is held, at the same height or one level off. From there earth reaches 1 cell far, wood 2, stone and ore 3. This is true for plates and for the ground above caves and tunnels.
+- Without support nothing can be placed (`no_support`). If support is taken away, everything that hung on it comes down at once.
+- Whoever is right below, without another floor in between, is badly hurt. Healthy adults survive one collapse, small and weak ones may not. Whoever stood on top falls. A fall of three levels or more hurts.
+- Before you dig you can see whether everything above will hold (`safe_down`, `safe_level`, `safe_up`). Natural caves hold as long as nobody digs there.
 
 ## Writing
 - With a point or an edge that is hard enough you can carve 1 to 8 sounds into items, trees, rocks, walls and roofs. The text stays. Everyone can see that something is written there, and read it from close by. What it means is up to the reader.

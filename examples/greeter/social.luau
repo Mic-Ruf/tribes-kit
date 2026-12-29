@@ -13,11 +13,10 @@ function M.propose(ctx)
 
 	for _, thing in ctx.seen do
 		if thing.kind == "creature" and thing.id == greeted then
-			local near = math.abs(thing.x - me.x) <= 1 and math.abs(thing.y - me.y) <= 1
 			return {
-				action = if near and me.carries > 0 then "give" else "emote",
-				id = if near and me.carries > 0 then thing.id else nil,
-				poses = if near and me.carries > 0 then nil else { "wave" },
+				action = if thing.in_reach and me.carries > 0 then "give" else "emote",
+				id = if thing.in_reach and me.carries > 0 then thing.id else nil,
+				poses = if thing.in_reach and me.carries > 0 then nil else { "wave" },
 				priority = 0.5,
 				attitudes = { { id = thing.id, value = 0.5 } },
 				log = `#{thing.id} said hello`,
